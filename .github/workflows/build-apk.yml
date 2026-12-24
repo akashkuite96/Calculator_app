@@ -44,6 +44,7 @@ jobs:
       - name: Generate 3D App Icon for Android
         run: |
           mkdir -p assets
+          npm install --no-save sharp
           node -e "const sharp=require('sharp'); sharp('icon.svg').resize(1024,1024).png().toFile('assets/icon.png').catch(e=>{console.error(e);process.exit(1);});"
           npx @capacitor/assets generate --android --iconBackgroundColor '#1d4ed8' --splashBackgroundColor '#eef4ff'
 

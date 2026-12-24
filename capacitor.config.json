@@ -1,14 +1,8 @@
 {
-  "name": "marathi-calculator-app",
-  "version": "2.2.0",
-  "description": "Smart 3D Marathi Calculator Android App",
-  "private": true,
-  "dependencies": {
-    "@capacitor/android": "^8.0.0",
-    "@capacitor/core": "^8.0.0"
-  },
-  "devDependencies": {
-    "@capacitor/assets": "^3.0.5 || ^4.0.0",
-    "@capacitor/cli": "^8.0.0"
+  "appId": "com.akash.calculator",
+  "appName": "कॅल्क्युलेटर",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
   }
 }

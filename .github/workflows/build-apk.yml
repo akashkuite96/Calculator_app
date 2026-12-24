@@ -28,18 +28,27 @@ jobs:
         run: |
           mkdir -p www
           cp index.html www/
+          [ -f icon.svg ] && cp icon.svg www/ || true
           [ -f manifest.json ] && cp manifest.json www/ || true
           [ -f sw.js ] && cp sw.js www/ || true
 
-      - name: Install Capacitor
+      - name: Install Capacitor & Asset Tools
         run: npm install
 
-      - name: Add and Sync Android
+      - name: Add Android platform
         run: |
           if [ ! -d "android" ]; then
             npx cap add android
           fi
-          npx cap sync android
+
+      - name: Generate 3D App Icon for Android
+        run: |
+          mkdir -p assets
+          node -e "const sharp=require('sharp'); sharp('icon.svg').resize(1024,1024).png().toFile('assets/icon.png').catch(e=>{console.error(e);process.exit(1);});"
+          npx @capacitor/assets generate --android --iconBackgroundColor '#1d4ed8' --splashBackgroundColor '#eef4ff'
+
+      - name: Sync Android
+        run: npx cap sync android
 
       - name: Build Debug APK
         working-directory: android

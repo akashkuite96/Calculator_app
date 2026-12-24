@@ -1,0 +1,8 @@
+{
+  "appId": "com.akash.calculator",
+  "appName": "कॅल्क्युलेटर",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  }
+}

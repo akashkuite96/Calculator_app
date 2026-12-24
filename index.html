@@ -17,7 +17,7 @@
       --eq:#10b981; --eq-sh:#047857;
       --sp:#dceaff; --sp-sh:#8fb0e3; --sp-txt:#1e56a0;
       --clr:#ffe0e0; --clr-sh:#e08a8a; --clr-txt:#c62828;
-      --txt:#1a2a4a; --dim:rgba(26,42,74,0.45);
+      --txt:#1a2a4a; --dim:rgba(26,42,74,0.48);
       --acc:#4a90e2; --bdr:rgba(74,144,226,0.22);
       --hist:#eef4ff; --glow:rgba(74,144,226,0.22);
       --cur:#4a90e2;
@@ -29,7 +29,7 @@
       --eq:#e94560; --eq-sh:#9e1730;
       --sp:#26295c; --sp-sh:#111333; --sp-txt:#b39ddb;
       --clr:#521c2c; --clr-sh:#2b0a14; --clr-txt:#ff8a9e;
-      --txt:#eaeaea; --dim:rgba(234,234,234,0.45);
+      --txt:#eaeaea; --dim:rgba(234,234,234,0.48);
       --acc:#e94560; --bdr:rgba(233,69,96,0.25);
       --hist:#16213e; --glow:rgba(233,69,96,0.28);
       --cur:#e94560;
@@ -41,7 +41,7 @@
       --eq:#00e676; --eq-sh:#007a3d;
       --sp:#142b1e; --sp-sh:#06120b; --sp-txt:#00ff88;
       --clr:#380b18; --clr-sh:#1a030a; --clr-txt:#ff4d79;
-      --txt:#00ff88; --dim:rgba(0,255,136,0.45);
+      --txt:#00ff88; --dim:rgba(0,255,136,0.48);
       --acc:#00ff88; --bdr:rgba(0,255,136,0.28);
       --hist:#111111; --glow:rgba(0,255,136,0.35);
       --cur:#00ff88;
@@ -53,7 +53,7 @@
       --eq:#f4511e; --eq-sh:#a82c07;
       --sp:#ffd599; --sp-sh:#cc8425; --sp-txt:#8d2b00;
       --clr:#ffcdd2; --clr-sh:#d37a82; --clr-txt:#b71c1c;
-      --txt:#3e2723; --dim:rgba(62,39,35,0.45);
+      --txt:#3e2723; --dim:rgba(62,39,35,0.48);
       --acc:#ff6f00; --bdr:rgba(255,111,0,0.22);
       --hist:#fff3e0; --glow:rgba(255,111,0,0.22);
       --cur:#ff6f00;
@@ -62,48 +62,55 @@
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;}
     html,body{height:100%;overflow:hidden;}
     body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:flex;justify-content:center;transition:background 0.25s;}
-    .app{width:100%;max-width:430px;height:100dvh;height:100vh;display:flex;flex-direction:column;padding:8px 10px;gap:5px;overflow:hidden;}
+    .app{width:100%;max-width:430px;height:100dvh;height:100vh;display:flex;flex-direction:column;padding:7px 10px;gap:5px;overflow:hidden;}
 
     /* TOP BAR */
     .topbar{display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
     .brand{display:flex;align-items:center;gap:7px;}
     .mini-logo{width:28px;height:28px;border-radius:8px;box-shadow:0 3px 6px rgba(0,0,0,0.2);}
-    .appname{font-size:0.92rem;font-weight:800;color:var(--acc);line-height:1.1;}
+    .appname{font-size:0.94rem;font-weight:800;color:var(--acc);line-height:1.1;}
     .appsub{font-size:0.52rem;color:var(--dim);}
     .topright{display:flex;gap:4px;align-items:center;}
     .pill{font-size:0.55rem;color:var(--dim);background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:3px 7px;font-family:'Courier New',monospace;}
-    .pill-btn{font-size:0.6rem;font-weight:800;color:var(--txt);background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:4px 8px;cursor:pointer;transition:transform 0.1s;}
+    .pill-btn{font-size:0.62rem;font-weight:800;color:var(--txt);background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:4px 8px;cursor:pointer;transition:transform 0.1s;}
     .pill-btn.on3d{background:var(--acc);color:#fff;border-color:transparent;box-shadow:0 3px 0 rgba(0,0,0,0.22);}
     .pill-btn:active{transform:translateY(2px);}
-    .ibtn{width:28px;height:28px;border-radius:50%;background:var(--card);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.78rem;color:var(--txt);transition:transform 0.12s;}
+    .ibtn{width:28px;height:28px;border-radius:50%;background:var(--card);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.8rem;color:var(--txt);transition:transform 0.12s;}
     .ibtn:active{transform:scale(0.88);}
 
-    /* BARS */
+    /* THEME & LANG BARS */
     .bar{display:flex;gap:3px;background:var(--card);border-radius:50px;padding:3px;border:1px solid var(--bdr);flex-shrink:0;}
-    .bar button{flex:1;border:none;border-radius:50px;padding:5px 2px;font-size:0.62rem;font-weight:700;cursor:pointer;background:transparent;color:var(--dim);transition:all 0.2s;font-family:inherit;white-space:nowrap;}
+    .bar button{flex:1;border:none;border-radius:50px;padding:4px 2px;font-size:0.63rem;font-weight:700;cursor:pointer;background:transparent;color:var(--dim);transition:all 0.2s;font-family:inherit;white-space:nowrap;}
     .bar button.on{background:var(--acc);color:#fff;box-shadow:0 2px 8px var(--glow);}
 
+    /* CLEAR 4-OPTION MODE BAR */
+    .mode-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card);border-radius:14px;padding:3px;border:1px solid var(--bdr);flex-shrink:0;}
+    .mb{border:none;border-radius:11px;padding:4px 2px;cursor:pointer;background:transparent;color:var(--dim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:inherit;transition:all 0.2s;}
+    .mb .mi{font-size:0.95rem;line-height:1.1;}
+    .mb .mt{font-size:0.64rem;font-weight:800;line-height:1.15;white-space:nowrap;}
+    .mb.on{background:var(--acc);color:#fff;box-shadow:0 2px 8px var(--glow);}
+
     /* DISPLAY */
-    .display{background:var(--disp);border-radius:16px;border:1px solid var(--bdr);padding:10px 14px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;flex-shrink:0;min-height:74px;gap:2px;cursor:pointer;position:relative;transition:box-shadow 0.2s;}
+    .display{background:var(--disp);border-radius:16px;border:1px solid var(--bdr);padding:9px 14px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;flex-shrink:0;min-height:68px;gap:2px;cursor:pointer;position:relative;transition:box-shadow 0.2s;}
     [data-btn3d="on"] .display{box-shadow:inset 0 4px 10px rgba(0,0,0,0.12),inset 0 -2px 0 rgba(255,255,255,0.4),0 3px 8px rgba(0,0,0,0.08);}
-    .copy-hint{position:absolute;top:6px;left:10px;font-size:0.56rem;color:var(--dim);}
+    .copy-hint{position:absolute;top:5px;left:10px;font-size:0.55rem;color:var(--dim);}
     .live-expr{font-size:1.72rem;font-weight:700;color:var(--txt);text-align:right;line-height:1.15;font-family:'Courier New',monospace;word-break:break-all;width:100%;}
     .live-expr .cur{display:inline-block;width:2px;height:1.45rem;background:var(--cur);vertical-align:middle;margin-left:2px;animation:blink 1s step-end infinite;}
     @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
     .sub-num{font-size:0.95rem;color:var(--dim);text-align:right;font-family:'Courier New',monospace;min-height:18px;}
     .sub-num.ans{color:var(--acc);font-weight:800;}
 
-    /* BASIC CALC GRID */
+    /* BASIC CALC GRID - BIG BOLD SYMBOLS */
     .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);gap:8px;flex:1;min-height:0;padding-bottom:4px;}
-    .btn{border:none;border-radius:16px;width:100%;height:100%;font-family:inherit;font-size:clamp(0.95rem,4.5vw,1.25rem);font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;user-select:none;transition:transform 0.07s,box-shadow 0.07s;}
+    .btn{border:none;border-radius:16px;width:100%;height:100%;font-family:inherit;font-size:clamp(1.35rem,6vw,1.75rem);font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;user-select:none;transition:transform 0.07s,box-shadow 0.07s;line-height:1;}
     .bn{background:var(--n);color:var(--txt);--sh:var(--n-sh);}
-    .bo{background:var(--op);color:var(--op-txt);font-size:clamp(1.1rem,5vw,1.4rem);--sh:var(--op-sh);}
-    .bs{background:var(--sp);color:var(--sp-txt);font-size:clamp(0.85rem,4vw,1.05rem);--sh:var(--sp-sh);}
-    .bc{background:var(--clr);color:var(--clr-txt);font-size:clamp(0.75rem,3.5vw,0.95rem);font-weight:800;--sh:var(--clr-sh);}
-    .be{background:var(--eq);color:#fff;font-size:clamp(1.2rem,5.5vw,1.5rem);--sh:var(--eq-sh);}
-    .bz{grid-column:span 2;justify-content:flex-start;padding-left:24px;}
+    .bo{background:var(--op);color:var(--op-txt);font-size:clamp(1.75rem,7.8vw,2.25rem);font-weight:800;--sh:var(--op-sh);}
+    .bs{background:var(--sp);color:var(--sp-txt);font-size:clamp(1.25rem,5.6vw,1.6rem);font-weight:800;--sh:var(--sp-sh);}
+    .bc{background:var(--clr);color:var(--clr-txt);font-size:clamp(0.95rem,4.2vw,1.15rem);font-weight:800;--sh:var(--clr-sh);}
+    .be{background:var(--eq);color:#fff;font-size:clamp(1.9rem,8.5vw,2.45rem);font-weight:900;--sh:var(--eq-sh);}
+    .bz{grid-column:span 2;justify-content:flex-start;padding-left:26px;}
 
-    /* 3D BUTTON MODE (ON vs FLAT) */
+    /* 3D BUTTON MODE */
     [data-btn3d="on"] .btn,
     [data-btn3d="on"] .sb,
     [data-btn3d="on"] .qbtn,
@@ -119,35 +126,34 @@
       box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), 0 1px 0 var(--sh,rgba(0,0,0,0.28)), 0 2px 4px rgba(0,0,0,0.18) !important;
     }
     [data-btn3d="off"] .btn,
-    [data-btn3d="off"] .sb{
-      box-shadow:none;
-      background-image:none;
-    }
+    [data-btn3d="off"] .sb{box-shadow:none;background-image:none;}
     [data-btn3d="off"] .btn:active,
-    [data-btn3d="off"] .sb:active{
-      transform:scale(0.93);
-    }
+    [data-btn3d="off"] .sb:active{transform:scale(0.93);}
 
     /* SCIENTIFIC PANEL */
     .sci-panel{display:none;flex-direction:column;gap:7px;flex:1;min-height:0;padding-bottom:4px;}
     .sci-panel.show{display:flex;}
     .sci-fn{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex-shrink:0;}
     .sci-pad{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);gap:6px;flex:1;min-height:0;}
-    .sb{border:none;border-radius:11px;padding:7px 2px;font-family:'Courier New',monospace;font-size:0.75rem;font-weight:800;cursor:pointer;background:var(--sp);color:var(--sp-txt);--sh:var(--sp-sh);transition:transform 0.07s,box-shadow 0.07s;}
+    .sci-pad .btn{font-size:clamp(1.2rem,5.2vw,1.5rem);}
+    .sci-pad .bo{font-size:clamp(1.55rem,6.8vw,2rem);}
+    .sci-pad .be{font-size:clamp(1.7rem,7.2vw,2.15rem);}
+    .sci-pad .bc{font-size:clamp(0.9rem,4vw,1.1rem);}
+    .sb{border:none;border-radius:11px;padding:7px 2px;font-family:'Courier New',monospace;font-size:0.86rem;font-weight:800;cursor:pointer;background:var(--sp);color:var(--sp-txt);--sh:var(--sp-sh);transition:transform 0.07s,box-shadow 0.07s;}
 
     /* CONVERTER PANELS */
     .conv-panel{display:none;flex-direction:column;gap:8px;flex:1;background:var(--card);border-radius:16px;border:1px solid var(--bdr);padding:12px;overflow-y:auto;}
     .conv-panel.show{display:flex;}
-    .conv-title{font-size:0.85rem;font-weight:800;color:var(--acc);}
+    .conv-title{font-size:0.88rem;font-weight:800;color:var(--acc);}
     .cur-row{display:flex;gap:6px;align-items:center;}
-    .cur-inp{flex:1;min-width:0;background:var(--disp);border:1px solid var(--bdr);border-radius:10px;padding:10px;color:var(--txt);font-family:'Courier New',monospace;font-size:1.05rem;font-weight:700;outline:none;text-align:right;}
-    .cur-sel{background:var(--sp);border:1px solid var(--bdr);border-radius:10px;padding:10px 6px;color:var(--sp-txt);font-size:0.76rem;font-weight:700;outline:none;max-width:130px;}
+    .cur-inp{flex:1;min-width:0;background:var(--disp);border:1px solid var(--bdr);border-radius:10px;padding:10px;color:var(--txt);font-family:'Courier New',monospace;font-size:1.1rem;font-weight:700;outline:none;text-align:right;}
+    .cur-sel{background:var(--sp);border:1px solid var(--bdr);border-radius:10px;padding:10px 6px;color:var(--sp-txt);font-size:0.78rem;font-weight:700;outline:none;max-width:135px;}
     .swap-row{display:flex;justify-content:center;gap:8px;align-items:center;}
-    .swap-btn{background:var(--sp);color:var(--sp-txt);--sh:var(--sp-sh);border:none;border-radius:20px;padding:6px 16px;font-size:0.72rem;font-weight:800;cursor:pointer;}
+    .swap-btn{background:var(--sp);color:var(--sp-txt);--sh:var(--sp-sh);border:none;border-radius:20px;padding:7px 18px;font-size:0.76rem;font-weight:800;cursor:pointer;}
     .quick-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
-    .qbtn{border:none;border-radius:10px;padding:7px 4px;font-size:0.7rem;font-weight:700;background:var(--n);color:var(--txt);--sh:var(--n-sh);cursor:pointer;}
-    .cur-rate{font-size:0.72rem;color:var(--acc);text-align:center;font-weight:700;}
-    .cur-note{font-size:0.62rem;color:var(--dim);text-align:center;}
+    .qbtn{border:none;border-radius:10px;padding:8px 4px;font-size:0.76rem;font-weight:800;background:var(--n);color:var(--txt);--sh:var(--n-sh);cursor:pointer;}
+    .cur-rate{font-size:0.76rem;color:var(--acc);text-align:center;font-weight:700;}
+    .cur-note{font-size:0.64rem;color:var(--dim);text-align:center;}
 
     /* HISTORY */
     .hist-wrap{flex-shrink:0;}
@@ -156,16 +162,16 @@
     .hist-title{font-size:0.68rem;font-weight:700;color:var(--acc);}
     .hist-right{display:flex;gap:6px;align-items:center;}
     .hist-clr{font-size:0.58rem;color:var(--dim);background:transparent;border:1px solid var(--bdr);border-radius:20px;padding:2px 8px;cursor:pointer;}
-    .hist-body{display:none;background:var(--hist);border:1px solid var(--bdr);border-top:none;border-radius:0 0 12px 12px;max-height:105px;overflow-y:auto;}
+    .hist-body{display:none;background:var(--hist);border:1px solid var(--bdr);border-top:none;border-radius:0 0 12px 12px;max-height:86px;overflow-y:auto;}
     .hist-body.open{display:block;}
-    .hist-empty{text-align:center;font-size:0.68rem;color:var(--dim);padding:8px 0;}
-    .hist-item{display:flex;align-items:center;gap:8px;padding:5px 12px;border-bottom:1px solid var(--bdr);cursor:pointer;}
+    .hist-empty{text-align:center;font-size:0.68rem;color:var(--dim);padding:7px 0;}
+    .hist-item{display:flex;align-items:center;gap:8px;padding:4px 12px;border-bottom:1px solid var(--bdr);cursor:pointer;}
     .hist-item:last-child{border-bottom:none;}
     .hn{min-width:19px;height:19px;border-radius:50%;background:rgba(74,144,226,0.15);color:var(--acc);font-size:0.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
     .hc{flex:1;min-width:0;}
     .he{font-size:0.62rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Courier New',monospace;}
-    .hr{font-size:0.85rem;font-weight:700;color:var(--txt);font-family:'Courier New',monospace;}
-    .hu{font-size:0.55rem;color:var(--acc);font-weight:700;}
+    .hr{font-size:0.86rem;font-weight:700;color:var(--txt);font-family:'Courier New',monospace;}
+    .hu{font-size:0.56rem;color:var(--acc);font-weight:700;}
 
     /* ADMIN & TOAST */
     .ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:999;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
@@ -213,7 +219,7 @@
     </div>
     <div class="apanel" id="aPanel">
       <h2>⚙️ Master Control</h2>
-      <div class="asec"><label>ߓ Version</label><input type="text" id="newVer" placeholder="2.2.0"/></div>
+      <div class="asec"><label>ߓ Version</label><input type="text" id="newVer" placeholder="2.3.0"/></div>
       <div class="asec"><label>ߓ Update Message</label><textarea id="updMsg" rows="2"></textarea></div>
       <div class="asec"><label>ߔ नवीन Password</label><input type="password" id="newPwd" placeholder="Optional"/></div>
       <div class="aacts">
@@ -238,7 +244,7 @@
     </div>
     <div class="topright">
       <button class="pill-btn on3d" id="btn3d" onclick="toggle3D()">ߧ 3D</button>
-      <span class="pill" id="vBadge">v2.2.0</span>
+      <span class="pill" id="vBadge">v2.3.0</span>
       <div class="ibtn" id="sndBtn" onclick="toggleSound()" title="Sound">ߔ</div>
       <div class="ibtn" onclick="openAdmin()" title="Admin">⚙️</div>
     </div>
@@ -259,12 +265,20 @@
     <button class="lb"    id="lb-en" onclick="setLang('en')">English</button>
   </div>
 
-  <!-- Mode Bar -->
-  <div class="bar">
-    <button class="mb on" id="mb-calc" onclick="setMode('calc')">ߔ Calc</button>
-    <button class="mb"    id="mb-sci"  onclick="setMode('sci')">ߓ Sci</button>
-    <button class="mb"    id="mb-cur"  onclick="setMode('cur')">ߒ Currency</button>
-    <button class="mb"    id="mb-unit" onclick="setMode('unit')">ߓ Units</button>
+  <!-- Clear 4-Option Mode Bar -->
+  <div class="mode-bar">
+    <button class="mb on" id="mb-calc" onclick="setMode('calc')">
+      <span class="mi">ߔ</span><span class="mt" id="mCalc">कॅल्क्युलेटर</span>
+    </button>
+    <button class="mb" id="mb-sci" onclick="setMode('sci')">
+      <span class="mi">ߓ</span><span class="mt" id="mSci">सायंटिफिक</span>
+    </button>
+    <button class="mb" id="mb-cur" onclick="setMode('cur')">
+      <span class="mi">ߒ</span><span class="mt" id="mCur">चलन बदल</span>
+    </button>
+    <button class="mb" id="mb-unit" onclick="setMode('unit')">
+      <span class="mi">ߓ</span><span class="mt" id="mUnit">मोजमाप</span>
+    </button>
   </div>
 
   <!-- Display -->
@@ -338,34 +352,34 @@
 
   <!-- Currency Panel -->
   <div class="conv-panel" id="curPanel">
-    <div class="conv-title">ߒ Currency Converter</div>
+    <div class="conv-title" id="curTitle">ߒ चलन रूपांतरण (Currency Converter)</div>
     <div class="cur-row">
       <input class="cur-inp" type="number" id="curAmt" value="100" oninput="convertCurrency()"/>
       <select class="cur-sel" id="curFrom" onchange="convertCurrency()">
-        <option value="INR">₹ INR</option>
-        <option value="USD">$ USD</option>
-        <option value="EUR">€ EUR</option>
-        <option value="GBP">£ GBP</option>
-        <option value="AED">د AED</option>
-        <option value="SAR">SR SAR</option>
-        <option value="JPY">¥ JPY</option>
+        <option value="INR">₹ INR (रुपये)</option>
+        <option value="USD">$ USD (डॉलर)</option>
+        <option value="EUR">€ EUR (युरो)</option>
+        <option value="GBP">£ GBP (पाउंड)</option>
+        <option value="AED">د AED (दिरहम)</option>
+        <option value="SAR">SR SAR (रियाल)</option>
+        <option value="JPY">¥ JPY (येन)</option>
         <option value="AUD">A$ AUD</option>
         <option value="CAD">C$ CAD</option>
       </select>
     </div>
     <div class="swap-row">
-      <button class="swap-btn" onclick="swapCurrency()">⇄ Swap करा</button>
+      <button class="swap-btn" id="curSwapBtn" onclick="swapCurrency()">⇄ अदलाबदल करा (Swap)</button>
     </div>
     <div class="cur-row">
       <input class="cur-inp" id="curResult2" readonly placeholder="Result"/>
       <select class="cur-sel" id="curTo" onchange="convertCurrency()">
-        <option value="USD">$ USD</option>
-        <option value="INR">₹ INR</option>
-        <option value="EUR">€ EUR</option>
-        <option value="GBP">£ GBP</option>
-        <option value="AED">د AED</option>
-        <option value="SAR">SR SAR</option>
-        <option value="JPY">¥ JPY</option>
+        <option value="USD">$ USD (डॉलर)</option>
+        <option value="INR">₹ INR (रुपये)</option>
+        <option value="EUR">€ EUR (युरो)</option>
+        <option value="GBP">£ GBP (पाउंड)</option>
+        <option value="AED">د AED (दिरहम)</option>
+        <option value="SAR">SR SAR (रियाल)</option>
+        <option value="JPY">¥ JPY (येन)</option>
         <option value="AUD">A$ AUD</option>
         <option value="CAD">C$ CAD</option>
       </select>
@@ -382,19 +396,19 @@
 
   <!-- Unit Converter Panel -->
   <div class="conv-panel" id="unitPanel">
-    <div class="conv-title">ߓ Unit Converter (एकक रूपांतरण)</div>
+    <div class="conv-title" id="unitTitle">ߓ मोजमाप व एकक बदल (Unit Converter)</div>
     <select class="cur-sel" id="unitCat" style="max-width:100%;width:100%;" onchange="loadUnitOpts()">
-      <option value="len">ߓ लांबी (Length)</option>
-      <option value="wt">⚖️ वजन (Weight)</option>
-      <option value="area">ߌ जमीन / क्षेत्रफळ (Area)</option>
-      <option value="temp">ߌ️ तापमान (Temperature)</option>
+      <option value="len">ߓ लांबी / अंतर (Length: km, m, ft, inch)</option>
+      <option value="wt">⚖️ वजन (Weight: kg, g, lb, ton)</option>
+      <option value="area">ߌ जमीन मोजमाप (Area: Sq.ft, Guntha, Acre)</option>
+      <option value="temp">ߌ️ तापमान (Temperature: °C, °F, K)</option>
     </select>
     <div class="cur-row">
       <input class="cur-inp" type="number" id="unitAmt" value="1" oninput="convertUnit()"/>
       <select class="cur-sel" id="unitFrom" onchange="convertUnit()"></select>
     </div>
     <div class="swap-row">
-      <button class="swap-btn" onclick="swapUnit()">⇄ Swap करा</button>
+      <button class="swap-btn" id="unitSwapBtn" onclick="swapUnit()">⇄ अदलाबदल करा (Swap)</button>
     </div>
     <div class="cur-row">
       <input class="cur-inp" id="unitRes" readonly placeholder="Result"/>
@@ -418,19 +432,34 @@
 
 <script>
 let fullExpr='', runTotal=0, lastOp=null, lastNum='', didCalc=false;
-let sciStr='', sciSub='';
+let sciStr='', sciSub='', sciDone=false;
 let lang='mr', theme='light', mode='calc', histOpen=true, soundOn=true, btn3d=true;
 let histList=[];
-const VER='2.2.0', DPWD='admin123';
+const VER='2.3.0', DPWD='admin123';
 
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v!==null?JSON.parse(v):d;}catch(e){return d;}};
 
 const D={mr:['०','१','२','३','४','५','६','७','८','९'],hi:['०','१','२','३','४','५','६','७','८','९'],en:['0','1','2','3','4','5','6','7','8','9']};
 const L={
-  mr:{n:'कॅल्क्युलेटर',s:'Smart 3D Calculator',c:'साफ',ht:'ߓ शेवटचे गणन (१५)',hc:'साफ करा',he:'अजून कोणतेही गणन नाही',hu:'← वापरा',cp:'ߓ Tap to copy'},
-  hi:{n:'कैलकुलेटर',s:'Smart 3D Calculator',c:'साफ़',ht:'ߓ पिछली गणनाएँ (15)',hc:'साफ़ करें',he:'अभी कोई गणना नहीं',hu:'← लें',cp:'ߓ कॉपी करें'},
-  en:{n:'Calculator',s:'Smart 3D Calculator',c:'AC',ht:'ߓ History (Last 15)',hc:'Clear',he:'No history yet',hu:'← Use',cp:'ߓ Tap to copy'}
+  mr:{
+    n:'कॅल्क्युलेटर',s:'Smart 3D Calculator',c:'साफ',
+    mc:'कॅल्क्युलेटर',ms:'सायंटिफिक',mcu:'चलन बदल',mu:'मोजमाप',
+    ct:'ߒ चलन रूपांतरण (Currency)',ut:'ߓ मोजमाप व एकक बदल (Units)',sw:'⇄ अदलाबदल करा',
+    ht:'ߓ शेवटचे गणन (१५)',hc:'साफ करा',he:'अजून कोणतेही गणन नाही',hu:'← वापरा',cp:'ߓ Tap to copy'
+  },
+  hi:{
+    n:'कैलकुलेटर',s:'Smart 3D Calculator',c:'साफ़',
+    mc:'कैलकुलेटर',ms:'साइंटिफिक',mcu:'मुद्रा बदल',mu:'माप-तौल',
+    ct:'ߒ मुद्रा रूपांतरण (Currency)',ut:'ߓ माप और इकाई बदल (Units)',sw:'⇄ बदलें (Swap)',
+    ht:'ߓ पिछली गणनाएँ (15)',hc:'साफ़ करें',he:'अभी कोई गणना नहीं',hu:'← लें',cp:'ߓ कॉपी करें'
+  },
+  en:{
+    n:'Calculator',s:'Smart 3D Calculator',c:'AC',
+    mc:'Calculator',ms:'Scientific',mcu:'Currency',mu:'Units',
+    ct:'ߒ Currency Converter',ut:'ߓ Unit Converter',sw:'⇄ Swap',
+    ht:'ߓ History (Last 15)',hc:'Clear',he:'No history yet',hu:'← Use',cp:'ߓ Tap to copy'
+  }
 };
 const THEME_BG={light:'#eef4ff',dark:'#1a1a2e',neon:'#0a0a0a',sunset:'#fff3e0'};
 
@@ -447,10 +476,7 @@ function apply3D(){
   b.classList.toggle('on3d', btn3d);
 }
 function toggle3D(){
-  beep();
-  btn3d=!btn3d;
-  sv('btn3d', btn3d);
-  apply3D();
+  beep(); btn3d=!btn3d; sv('btn3d',btn3d); apply3D();
   showToast(btn3d?'ߧ 3D Buttons ON!':'◻️ Flat Buttons ON!');
 }
 
@@ -480,7 +506,19 @@ function showToast(msg){
 }
 function copyResult(){
   const val=mode==='sci'?(sciStr||'0'):(didCalc?String(runTotal):(fullExpr||'0'));
-  if(navigator.clipboard) navigator.clipboard.writeText(val).then(()=>showToast('Copied: '+val));
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(val).then(()=>showToast('Copied: '+val)).catch(()=>fallbackCopy(val));
+  } else {
+    fallbackCopy(val);
+  }
+}
+function fallbackCopy(val){
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=val; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta); showToast('Copied: '+val);
+  }catch(e){}
 }
 
 // ══ BASIC CALC ══
@@ -510,12 +548,12 @@ function inputNum(n){
 }
 function inputOp(op){
   beep();
-  if(fullExpr===''||fullExpr==='Error') return;
+  if(fullExpr===''||fullExpr==='Error'||fullExpr==='-') return;
   if(didCalc){fullExpr=String(runTotal);didCalc=false;}
   if(lastNum===''&&lastOp!==null){fullExpr=fullExpr.slice(0,-1)+op;lastOp=op;draw();return;}
   if(lastOp!==null&&lastNum!==''){
     const r=compute(runTotal,lastOp,parseFloat(lastNum));
-    if(!isFinite(r)){fullExpr='Error';draw();return;}
+    if(!isFinite(r)){fullExpr='Error';lastOp=null;lastNum='';draw();return;}
     runTotal=rnd(r);
   } else if(lastOp===null){runTotal=parseFloat(lastNum)||0;}
   fullExpr+=op; lastOp=op; lastNum=''; draw();
@@ -559,13 +597,19 @@ function inputDot(){
 }
 function percent(){
   beep();
-  if(lastNum!==''&&fullExpr!=='Error'){
+  if(fullExpr==='Error') return;
+  if(didCalc){
+    const p=rnd(runTotal/100);
+    fullExpr=String(p); runTotal=p; lastNum=String(p); lastOp=null; didCalc=false;
+    draw(); return;
+  }
+  if(lastNum!==''){
     const p=String(rnd(parseFloat(lastNum)/100));
     fullExpr=fullExpr.slice(0,-lastNum.length)+p; lastNum=p; draw();
   }
 }
 
-// ══ SCIENTIFIC ══
+// ══ SCIENTIFIC (ALL EDGE CASES FIXED) ══
 function drawSci(){
   if(mode!=='sci') return;
   document.getElementById('exprText').textContent=sciStr?toL(fmtOp(sciStr)):'0';
@@ -577,19 +621,29 @@ function sciAdd(ch){
   beep();
   if(sciStr==='Error') sciStr='';
   if('+-*/'.includes(ch)){
+    sciDone=false;
     if(!sciStr) sciStr='0';
     if('+-*/'.includes(sciStr.slice(-1))) sciStr=sciStr.slice(0,-1);
+    sciStr+=ch; sciSub=''; drawSci(); return;
+  }
+  if(sciDone){sciStr='';sciSub='';sciDone=false;}
+  if(ch==='.'){
+    const parts=sciStr.split(/[+\-*/]/);
+    const cur=parts[parts.length-1];
+    if(cur.includes('.')) return;
+    if(cur==='') sciStr+='0';
   }
   sciStr+=ch; sciSub=''; drawSci();
 }
 function sciConst(c){
   beep();
   const val=c==='pi'?String(rnd(Math.PI)):String(rnd(Math.E));
-  if(sciStr==='Error'||sciStr==='0') sciStr='';
+  if(sciDone||sciStr==='Error'||sciStr==='0'){sciStr='';sciDone=false;}
+  if(sciStr&&/[0-9.]$/.test(sciStr)) sciStr+='*';
   sciStr+=val; sciSub=''; drawSci();
 }
-function sciClear(){beep();sciStr='';sciSub='';drawSci();}
-function sciBack(){beep();if(sciStr==='Error'){sciClear();return;}sciStr=sciStr.slice(0,-1);drawSci();}
+function sciClear(){beep();sciStr='';sciSub='';sciDone=false;drawSci();}
+function sciBack(){beep();if(sciDone||sciStr==='Error'){sciClear();return;}sciStr=sciStr.slice(0,-1);drawSci();}
 function sciSafeEval(s){
   if(!s) return 0;
   if(!/^[0-9+\-*/.() ]+$/.test(s)) return NaN;
@@ -600,17 +654,17 @@ function sciCalc(){
   if(!sciStr||sciStr==='Error') return;
   try{
     const val=sciSafeEval(sciStr);
-    if(!isFinite(val)||isNaN(val)){sciStr='Error';sciSub='';drawSci();return;}
+    if(!isFinite(val)||isNaN(val)){sciStr='Error';sciSub='';sciDone=true;drawSci();return;}
     const r=rnd(val);
     addHistory(sciStr,String(r));
-    sciSub=sciStr+' ='; sciStr=String(r); drawSci();
-  }catch(e){sciStr='Error';sciSub='';drawSci();}
+    sciSub=sciStr+' ='; sciStr=String(r); sciDone=true; drawSci();
+  }catch(e){sciStr='Error';sciSub='';sciDone=true;drawSci();}
 }
 function sciFn(fn){
   beep();
   let n;
   try{n=sciSafeEval(sciStr||'0');}catch(e){n=NaN;}
-  if(!isFinite(n)||isNaN(n)){sciStr='Error';sciSub='';drawSci();return;}
+  if(!isFinite(n)||isNaN(n)){sciStr='Error';sciSub='';sciDone=true;drawSci();return;}
   let res, label='';
   const toR=d=>d*Math.PI/180;
   if(fn==='sin'){res=Math.sin(toR(n));label='sin('+n+'°)';}
@@ -628,10 +682,10 @@ function sciFn(fn){
     else{res=1;for(let i=2;i<=n;i++)res*=i;}
     label=n+'!';
   }
-  if(!isFinite(res)||isNaN(res)){sciStr='Error';sciSub='';drawSci();return;}
+  if(!isFinite(res)||isNaN(res)){sciStr='Error';sciSub='';sciDone=true;drawSci();return;}
   res=rnd(res);
   addHistory(label,String(res));
-  sciSub=label+' ='; sciStr=String(res); drawSci();
+  sciSub=label+' ='; sciStr=String(res); sciDone=true; drawSci();
 }
 
 // ══ CURRENCY ══
@@ -715,6 +769,14 @@ function setLang(l){
   document.getElementById('appName').textContent=lb.n;
   document.getElementById('appSub').textContent=lb.s;
   document.getElementById('lC').textContent=lb.c;
+  document.getElementById('mCalc').textContent=lb.mc;
+  document.getElementById('mSci').textContent=lb.ms;
+  document.getElementById('mCur').textContent=lb.mcu;
+  document.getElementById('mUnit').textContent=lb.mu;
+  document.getElementById('curTitle').textContent=lb.ct;
+  document.getElementById('unitTitle').textContent=lb.ut;
+  document.getElementById('curSwapBtn').textContent=lb.sw;
+  document.getElementById('unitSwapBtn').textContent=lb.sw;
   document.getElementById('histTitle').textContent=lb.ht;
   document.getElementById('histClr').textContent=lb.hc;
   document.getElementById('copyHint').textContent=lb.cp;
@@ -748,7 +810,7 @@ function renderHist(){
   histList.forEach((h,idx)=>{
     const div=document.createElement('div'); div.className='hist-item';
     div.onclick=()=>{
-      if(mode==='sci'){sciStr=h.result;sciSub='';drawSci();}
+      if(mode==='sci'){sciStr=h.result;sciSub='';sciDone=false;drawSci();}
       else{fullExpr=h.result;lastOp=null;lastNum=h.result;runTotal=parseFloat(h.result)||0;didCalc=false;draw();}
       showToast('Loaded!');
     };

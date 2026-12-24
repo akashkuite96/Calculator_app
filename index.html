@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="mr" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="theme-color" content="#eef4ff" id="metaTheme"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <title>कॅल्क्युलेटर</title>
+  <link rel="manifest" href="manifest.json"/>
+  <style>
+    [data-theme="light"]{
+      --bg:#eef4ff; --card:#ffffff; --disp:#f5f8ff;
+      --n:#dce8ff;  --n-sh:#b8ccf0;
+      --op:#4a90e2; --op-sh:#2a70c0; --op-txt:#fff;
+      --eq:#4a90e2; --eq-sh:#2a70c0;
+      --sp:#e0eeff; --sp-txt:#2a70c0;
+      --txt:#1a2a4a; --dim:rgba(26,42,74,0.45);
+      --acc:#4a90e2; --bdr:rgba(74,144,226,0.22);
+      --hist:#eef4ff; --glow:rgba(74,144,226,0.22);
+      --cur:#4a90e2;
+    }
+    [data-theme="dark"]{
+      --bg:#1a1a2e; --card:#16213e; --disp:#0f3460;
+      --n:#1f2347;  --n-sh:#12142e;
+      --op:#533483; --op-sh:#3a2460; --op-txt:#e0c8ff;
+      --eq:#e94560; --eq-sh:#b8203c;
+      --sp:#22254d; --sp-txt:#a990ff;
+      --txt:#eaeaea; --dim:rgba(234,234,234,0.45);
+      --acc:#e94560; --bdr:rgba(233,69,96,0.25);
+      --hist:#16213e; --glow:rgba(233,69,96,0.28);
+      --cur:#e94560;
+    }
+    [data-theme="neon"]{
+      --bg:#0a0a0a; --card:#111111; --disp:#161616;
+      --n:#1b1b1b;  --n-sh:#050505;
+      --op:#00cc66; --op-sh:#008844; --op-txt:#000;
+      --eq:#00cc66; --eq-sh:#008844;
+      --sp:#14281d; --sp-txt:#00ff88;
+      --txt:#00ff88; --dim:rgba(0,255,136,0.45);
+      --acc:#00ff88; --bdr:rgba(0,255,136,0.28);
+      --hist:#111111; --glow:rgba(0,255,136,0.35);
+      --cur:#00ff88;
+    }
+    [data-theme="sunset"]{
+      --bg:#fff3e0; --card:#fffaf2; --disp:#ffeed4;
+      --n:#ffe0b2;  --n-sh:#f5b04c;
+      --op:#ff6f00; --op-sh:#cc5500; --op-txt:#fff;
+      --eq:#ff6f00; --eq-sh:#cc5500;
+      --sp:#ffe4bd; --sp-txt:#bf360c;
+      --txt:#3e2723; --dim:rgba(62,39,35,0.45);
+      --acc:#ff6f00; --bdr:rgba(255,111,0,0.22);
+      --hist:#fff3e0; --glow:rgba(255,111,0,0.22);
+      --cur:#ff6f00;
+    }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;}
+    html,body{height:100%;overflow:hidden;}
+    body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:flex;justify-content:center;transition:background 0.25s;}
+    .app{width:100%;max-width:430px;height:100dvh;height:100vh;display:flex;flex-direction:column;padding:8px 10px;gap:5px;overflow:hidden;}
+
+    /* TOP BAR */
+    .topbar{display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+    .appname{font-size:0.95rem;font-weight:800;color:var(--acc);}
+    .appsub{font-size:0.55rem;color:var(--dim);}
+    .topright{display:flex;gap:5px;align-items:center;}
+    .pill{font-size:0.58rem;color:var(--dim);background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:3px 8px;font-family:'Courier New',monospace;}
+    .ibtn{width:29px;height:29px;border-radius:50%;background:var(--card);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.82rem;color:var(--txt);transition:transform 0.12s;}
+    .ibtn:active{transform:scale(0.88);}
+
+    /* BARS */
+    .bar{display:flex;gap:3px;background:var(--card);border-radius:50px;padding:3px;border:1px solid var(--bdr);flex-shrink:0;}
+    .bar button{flex:1;border:none;border-radius:50px;padding:5px 2px;font-size:0.62rem;font-weight:700;cursor:pointer;background:transparent;color:var(--dim);transition:all 0.2s;font-family:inherit;white-space:nowrap;}
+    .bar button.on{background:var(--acc);color:#fff;box-shadow:0 2px 8px var(--glow);}
+
+    /* DISPLAY */
+    .display{background:var(--disp);border-radius:16px;border:1px solid var(--bdr);padding:10px 14px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;flex-shrink:0;min-height:74px;gap:2px;cursor:pointer;position:relative;}
+    .copy-hint{position:absolute;top:6px;left:10px;font-size:0.58rem;color:var(--dim);}
+    .live-expr{font-size:1.75rem;font-weight:700;color:var(--txt);text-align:right;line-height:1.15;font-family:'Courier New',monospace;word-break:break-all;width:100%;}
+    .live-expr .cur{display:inline-block;width:2px;height:1.45rem;background:var(--cur);vertical-align:middle;margin-left:2px;animation:blink 1s step-end infinite;}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+    .sub-num{font-size:0.95rem;color:var(--dim);text-align:right;font-family:'Courier New',monospace;min-height:18px;}
+    .sub-num.ans{color:var(--acc);font-weight:800;}
+
+    /* BASIC CALC GRID */
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);gap:7px;flex:1;min-height:0;}
+    .btn{border:none;border-radius:18px;width:100%;height:100%;font-family:inherit;font-size:clamp(0.95rem,4.5vw,1.25rem);font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 0.08s;user-select:none;}
+    .btn:active{transform:scale(0.88);box-shadow:none!important;}
+    .bn{background:var(--n);color:var(--txt);box-shadow:0 3px 0 var(--n-sh);}
+    .bo{background:var(--op);color:var(--op-txt);box-shadow:0 3px 0 var(--op-sh);font-size:clamp(1.1rem,5vw,1.4rem);}
+    .bs{background:var(--sp);color:var(--sp-txt);box-shadow:0 3px 0 rgba(0,0,0,0.12);font-size:clamp(0.85rem,4vw,1.05rem);}
+    .bc{background:#ffe0e0;color:#cc2222;box-shadow:0 3px 0 #efb0b0;font-size:clamp(0.75rem,3.5vw,0.95rem);font-weight:800;}
+    .be{background:var(--eq);color:#fff;box-shadow:0 3px 0 var(--eq-sh),0 4px 12px var(--glow);font-size:clamp(1.2rem,5.5vw,1.5rem);}
+    .bz{grid-column:span 2;justify-content:flex-start;padding-left:24px;}
+
+    /* SCIENTIFIC PANEL */
+    .sci-panel{display:none;flex-direction:column;gap:6px;flex:1;min-height:0;}
+    .sci-panel.show{display:flex;}
+    .sci-fn{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;flex-shrink:0;}
+    .sci-pad{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);gap:5px;flex:1;min-height:0;}
+    .sb{border:none;border-radius:11px;padding:7px 2px;font-family:'Courier New',monospace;font-size:0.75rem;font-weight:800;cursor:pointer;background:var(--sp);color:var(--sp-txt);box-shadow:0 2px 0 rgba(0,0,0,0.12);}
+    .sb:active{transform:scale(0.9);}
+
+    /* CONVERTER PANELS (CURRENCY + UNIT) */
+    .conv-panel{display:none;flex-direction:column;gap:8px;flex:1;background:var(--card);border-radius:16px;border:1px solid var(--bdr);padding:12px;overflow-y:auto;}
+    .conv-panel.show{display:flex;}
+    .conv-title{font-size:0.85rem;font-weight:800;color:var(--acc);}
+    .cur-row{display:flex;gap:6px;align-items:center;}
+    .cur-inp{flex:1;min-width:0;background:var(--disp);border:1px solid var(--bdr);border-radius:10px;padding:10px;color:var(--txt);font-family:'Courier New',monospace;font-size:1.05rem;font-weight:700;outline:none;text-align:right;}
+    .cur-sel{background:var(--sp);border:1px solid var(--bdr);border-radius:10px;padding:10px 6px;color:var(--sp-txt);font-size:0.76rem;font-weight:700;outline:none;max-width:130px;}
+    .swap-row{display:flex;justify-content:center;gap:8px;align-items:center;}
+    .swap-btn{background:var(--sp);color:var(--sp-txt);border:1px solid var(--bdr);border-radius:20px;padding:5px 14px;font-size:0.72rem;font-weight:800;cursor:pointer;}
+    .quick-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+    .qbtn{border:none;border-radius:8px;padding:7px 4px;font-size:0.7rem;font-weight:700;background:var(--n);color:var(--txt);cursor:pointer;}
+    .cur-rate{font-size:0.72rem;color:var(--acc);text-align:center;font-weight:700;}
+    .cur-note{font-size:0.62rem;color:var(--dim);text-align:center;}
+
+    /* HISTORY */
+    .hist-wrap{flex-shrink:0;}
+    .hist-head{display:flex;align-items:center;justify-content:space-between;background:var(--hist);border:1px solid var(--bdr);border-radius:12px;padding:5px 12px;cursor:pointer;}
+    .hist-head.open{border-radius:12px 12px 0 0;}
+    .hist-title{font-size:0.68rem;font-weight:700;color:var(--acc);}
+    .hist-right{display:flex;gap:6px;align-items:center;}
+    .hist-clr{font-size:0.58rem;color:var(--dim);background:transparent;border:1px solid var(--bdr);border-radius:20px;padding:2px 8px;cursor:pointer;}
+    .hist-body{display:none;background:var(--hist);border:1px solid var(--bdr);border-top:none;border-radius:0 0 12px 12px;max-height:110px;overflow-y:auto;}
+    .hist-body.open{display:block;}
+    .hist-empty{text-align:center;font-size:0.68rem;color:var(--dim);padding:8px 0;}
+    .hist-item{display:flex;align-items:center;gap:8px;padding:5px 12px;border-bottom:1px solid var(--bdr);cursor:pointer;}
+    .hist-item:last-child{border-bottom:none;}
+    .hn{min-width:19px;height:19px;border-radius:50%;background:rgba(74,144,226,0.15);color:var(--acc);font-size:0.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+    .hc{flex:1;min-width:0;}
+    .he{font-size:0.62rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Courier New',monospace;}
+    .hr{font-size:0.85rem;font-weight:700;color:var(--txt);font-family:'Courier New',monospace;}
+    .hu{font-size:0.55rem;color:var(--acc);font-weight:700;}
+
+    /* ADMIN & TOAST */
+    .ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:999;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+    .ov.show{display:flex;}
+    .abox{background:var(--card);border-radius:20px;padding:20px;width:296px;max-width:92vw;border:1px solid var(--bdr);}
+    .abox h2{font-size:0.95rem;color:var(--acc);margin-bottom:6px;}
+    .abox p{font-size:0.7rem;color:var(--dim);margin-bottom:10px;}
+    .ainp,.asec input,.asec textarea{width:100%;background:var(--disp);border:1px solid var(--bdr);border-radius:9px;padding:8px 10px;color:var(--txt);font-size:0.85rem;margin-bottom:8px;outline:none;font-family:inherit;}
+    .asec label{font-size:0.65rem;color:var(--dim);display:block;margin-bottom:2px;}
+    .arow{display:flex;gap:7px;}
+    .abtn,.afbtn{flex:1;padding:9px;border:none;border-radius:9px;font-size:0.78rem;font-weight:700;cursor:pointer;font-family:inherit;}
+    .abtn.p,.as-b{background:var(--acc);color:#fff;}
+    .abtn.s,.al-b{background:var(--n);color:var(--txt);}
+    .ad-b{background:#e94560;color:#fff;}
+    .aacts{display:flex;flex-direction:column;gap:6px;margin-top:4px;}
+    .aerr{font-size:0.68rem;color:#e94560;margin-top:6px;display:none;}
+    .aerr.show{display:block;}
+    .asucc{font-size:0.68rem;color:#2ecc71;margin-top:6px;display:none;}
+    .asucc.show{display:block;}
+    .apanel{display:none;}
+    .apanel.show{display:block;}
+    .ubanner{display:none;position:fixed;top:0;left:0;right:0;background:var(--acc);color:#fff;text-align:center;padding:8px;font-size:0.78rem;font-weight:700;z-index:100;cursor:pointer;}
+    .ubanner.show{display:block;}
+    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:7px 16px;border-radius:30px;font-size:0.75rem;font-weight:700;opacity:0;pointer-events:none;transition:opacity 0.25s;z-index:1000;}
+    .toast.show{opacity:1;}
+  </style>
+</head>
+<body>
+
+<div class="ubanner" id="uBanner" onclick="applyUpdate()">ߔ नवीन Update — Tap करा!</div>
+<div class="toast" id="toast">Copied!</div>
+
+<!-- Admin Modal -->
+<div class="ov" id="adminOv">
+  <div class="abox">
+    <div id="loginBox">
+      <h2>ߔ Admin Login</h2>
+      <p>Master Password टाका (Default: admin123)</p>
+      <input class="ainp" type="password" id="pwdIn" placeholder="Password..." onkeydown="if(event.key==='Enter')adminLogin()"/>
+      <div class="arow">
+        <button class="abtn p" onclick="adminLogin()">Login</button>
+        <button class="abtn s" onclick="closeAdmin()">बंद</button>
+      </div>
+      <div class="aerr" id="aErr">❌ चुकीचा Password!</div>
+    </div>
+    <div class="apanel" id="aPanel">
+      <h2>⚙️ Master Control</h2>
+      <div class="asec"><label>ߓ Version</label><input type="text" id="newVer" placeholder="2.1.0"/></div>
+      <div class="asec"><label>ߓ Update Message</label><textarea id="updMsg" rows="2"></textarea></div>
+      <div class="asec"><label>ߔ नवीन Password</label><input type="password" id="newPwd" placeholder="Optional"/></div>
+      <div class="aacts">
+        <button class="afbtn as-b" onclick="pushUpdate()">ߚ Save & Update</button>
+        <button class="afbtn al-b" onclick="adminLogout()">ߚ Logout & बंद</button>
+        <button class="afbtn ad-b" onclick="clearAllData()">ߗ️ सर्व Data साफ</button>
+      </div>
+      <div class="asucc" id="aSucc">✅ Saved!</div>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div>
+      <div class="appname" id="appName">कॅल्क्युलेटर</div>
+      <div class="appsub" id="appSub">Smart Calculator • स्मार्ट कॅल्क्युलेटर</div>
+    </div>
+    <div class="topright">
+      <span class="pill" id="vBadge">v2.1.0</span>
+      <div class="ibtn" id="sndBtn" onclick="toggleSound()" title="Sound">ߔ</div>
+      <div class="ibtn" onclick="openAdmin()" title="Admin">⚙️</div>
+    </div>
+  </div>
+
+  <!-- Theme Bar -->
+  <div class="bar">
+    <button class="th on" id="th-light"  onclick="setTheme('light')">☀️ Light</button>
+    <button class="th"    id="th-dark"   onclick="setTheme('dark')">ߌ Dark</button>
+    <button class="th"    id="th-neon"   onclick="setTheme('neon')">ߒ Neon</button>
+    <button class="th"    id="th-sunset" onclick="setTheme('sunset')">ߌ Sunset</button>
+  </div>
+
+  <!-- Lang Bar -->
+  <div class="bar">
+    <button class="lb on" id="lb-mr" onclick="setLang('mr')">मराठी</button>
+    <button class="lb"    id="lb-hi" onclick="setLang('hi')">हिंदी</button>
+    <button class="lb"    id="lb-en" onclick="setLang('en')">English</button>
+  </div>
+
+  <!-- Mode Bar -->
+  <div class="bar">
+    <button class="mb on" id="mb-calc" onclick="setMode('calc')">ߔ Calc</button>
+    <button class="mb"    id="mb-sci"  onclick="setMode('sci')">ߓ Sci</button>
+    <button class="mb"    id="mb-cur"  onclick="setMode('cur')">ߒ Currency</button>
+    <button class="mb"    id="mb-unit" onclick="setMode('unit')">ߓ Units</button>
+  </div>
+
+  <!-- Display (Shared by Calc & Sci) -->
+  <div class="display" id="displayBox" onclick="copyResult()">
+    <span class="copy-hint" id="copyHint">ߓ Tap to copy</span>
+    <div class="live-expr"><span id="exprText">0</span><span class="cur"></span></div>
+    <div class="sub-num" id="subNum"></div>
+  </div>
+
+  <!-- Basic Calc Grid -->
+  <div class="grid" id="calcGrid">
+    <button class="btn bc" onclick="clearAll()"><span id="lC">साफ</span></button>
+    <button class="btn bs" onclick="backspace()">⌫</button>
+    <button class="btn bs" onclick="percent()">%</button>
+    <button class="btn bo" onclick="inputOp('/')">÷</button>
+    <button class="btn bn" onclick="inputNum('7')"><span id="l7">७</span></button>
+    <button class="btn bn" onclick="inputNum('8')"><span id="l8">८</span></button>
+    <button class="btn bn" onclick="inputNum('9')"><span id="l9">९</span></button>
+    <button class="btn bo" onclick="inputOp('*')">×</button>
+    <button class="btn bn" onclick="inputNum('4')"><span id="l4">४</span></button>
+    <button class="btn bn" onclick="inputNum('5')"><span id="l5">५</span></button>
+    <button class="btn bn" onclick="inputNum('6')"><span id="l6">६</span></button>
+    <button class="btn bo" onclick="inputOp('-')">−</button>
+    <button class="btn bn" onclick="inputNum('1')"><span id="l1">१</span></button>
+    <button class="btn bn" onclick="inputNum('2')"><span id="l2">२</span></button>
+    <button class="btn bn" onclick="inputNum('3')"><span id="l3">३</span></button>
+    <button class="btn bo" onclick="inputOp('+')">+</button>
+    <button class="btn bn bz" onclick="inputNum('0')"><span id="l0">०</span></button>
+    <button class="btn bn" onclick="inputDot()">.</button>
+    <button class="btn be" onclick="calculate()">=</button>
+  </div>
+
+  <!-- Scientific Panel (Now with Full Keypad + Functions!) -->
+  <div class="sci-panel" id="sciPanel">
+    <div class="sci-fn">
+      <button class="sb" onclick="sciFn('sin')">sin</button>
+      <button class="sb" onclick="sciFn('cos')">cos</button>
+      <button class="sb" onclick="sciFn('tan')">tan</button>
+      <button class="sb" onclick="sciFn('sqrt')">√</button>
+      <button class="sb" onclick="sciFn('log')">log₁₀</button>
+      <button class="sb" onclick="sciFn('ln')">ln</button>
+      <button class="sb" onclick="sciFn('sq')">x²</button>
+      <button class="sb" onclick="sciFn('cb')">x³</button>
+      <button class="sb" onclick="sciFn('inv')">1/x</button>
+      <button class="sb" onclick="sciConst('pi')">π</button>
+      <button class="sb" onclick="sciConst('e')">e</button>
+      <button class="sb" onclick="sciFn('fact')">n!</button>
+    </div>
+    <div class="sci-pad">
+      <button class="btn bc" onclick="sciClear()">AC</button>
+      <button class="btn bs" onclick="sciBack()">⌫</button>
+      <button class="btn bs" onclick="sciFn('abs')">|x|</button>
+      <button class="btn bo" onclick="sciAdd('/')">÷</button>
+      <button class="btn bn" onclick="sciAdd('7')">7</button>
+      <button class="btn bn" onclick="sciAdd('8')">8</button>
+      <button class="btn bn" onclick="sciAdd('9')">9</button>
+      <button class="btn bo" onclick="sciAdd('*')">×</button>
+      <button class="btn bn" onclick="sciAdd('4')">4</button>
+      <button class="btn bn" onclick="sciAdd('5')">5</button>
+      <button class="btn bn" onclick="sciAdd('6')">6</button>
+      <button class="btn bo" onclick="sciAdd('-')">−</button>
+      <button class="btn bn" onclick="sciAdd('1')">1</button>
+      <button class="btn bn" onclick="sciAdd('2')">2</button>
+      <button class="btn bn" onclick="sciAdd('3')">3</button>
+      <button class="btn bo" onclick="sciAdd('+')">+</button>
+      <button class="btn bn bz" onclick="sciAdd('0')">0</button>
+      <button class="btn bn" onclick="sciAdd('.')">.</button>
+      <button class="btn be" onclick="sciCalc()">=</button>
+    </div>
+  </div>
+
+  <!-- Currency Panel -->
+  <div class="conv-panel" id="curPanel">
+    <div class="conv-title">ߒ Currency Converter</div>
+    <div class="cur-row">
+      <input class="cur-inp" type="number" id="curAmt" value="100" oninput="convertCurrency()"/>
+      <select class="cur-sel" id="curFrom" onchange="convertCurrency()">
+        <option value="INR">₹ INR</option>
+        <option value="USD">$ USD</option>
+        <option value="EUR">€ EUR</option>
+        <option value="GBP">£ GBP</option>
+        <option value="AED">د AED</option>
+        <option value="SAR">SR SAR</option>
+        <option value="JPY">¥ JPY</option>
+        <option value="AUD">A$ AUD</option>
+        <option value="CAD">C$ CAD</option>
+      </select>
+    </div>
+    <div class="swap-row">
+      <button class="swap-btn" onclick="swapCurrency()">⇄ Swap करा</button>
+    </div>
+    <div class="cur-row">
+      <input class="cur-inp" id="curResult2" readonly placeholder="Result"/>
+      <select class="cur-sel" id="curTo" onchange="convertCurrency()">
+        <option value="USD">$ USD</option>
+        <option value="INR">₹ INR</option>
+        <option value="EUR">€ EUR</option>
+        <option value="GBP">£ GBP</option>
+        <option value="AED">د AED</option>
+        <option value="SAR">SR SAR</option>
+        <option value="JPY">¥ JPY</option>
+        <option value="AUD">A$ AUD</option>
+        <option value="CAD">C$ CAD</option>
+      </select>
+    </div>
+    <div class="quick-row">
+      <button class="qbtn" onclick="setCurAmt(100)">100</button>
+      <button class="qbtn" onclick="setCurAmt(500)">500</button>
+      <button class="qbtn" onclick="setCurAmt(1000)">1000</button>
+      <button class="qbtn" onclick="setCurAmt(5000)">5000</button>
+    </div>
+    <div class="cur-rate" id="curRate"></div>
+    <div class="cur-note">* Offline approximate reference rates</div>
+  </div>
+
+  <!-- Unit Converter Panel -->
+  <div class="conv-panel" id="unitPanel">
+    <div class="conv-title">ߓ Unit Converter (एकक रूपांतरण)</div>
+    <select class="cur-sel" id="unitCat" style="max-width:100%;width:100%;" onchange="loadUnitOpts()">
+      <option value="len">ߓ लांबी (Length)</option>
+      <option value="wt">⚖️ वजन (Weight)</option>
+      <option value="area">ߌ जमीन / क्षेत्रफळ (Area)</option>
+      <option value="temp">ߌ️ तापमान (Temperature)</option>
+    </select>
+    <div class="cur-row">
+      <input class="cur-inp" type="number" id="unitAmt" value="1" oninput="convertUnit()"/>
+      <select class="cur-sel" id="unitFrom" onchange="convertUnit()"></select>
+    </div>
+    <div class="swap-row">
+      <button class="swap-btn" onclick="swapUnit()">⇄ Swap करा</button>
+    </div>
+    <div class="cur-row">
+      <input class="cur-inp" id="unitRes" readonly placeholder="Result"/>
+      <select class="cur-sel" id="unitTo" onchange="convertUnit()"></select>
+    </div>
+    <div class="cur-rate" id="unitInfo"></div>
+  </div>
+
+  <!-- History -->
+  <div class="hist-wrap" id="histWrap">
+    <div class="hist-head open" id="histHead" onclick="toggleHist()">
+      <span class="hist-title" id="histTitle">ߓ शेवटचे गणन</span>
+      <div class="hist-right">
+        <button class="hist-clr" id="histClr" onclick="event.stopPropagation();clearHistory()">साफ करा</button>
+        <span id="histTog" style="font-size:0.6rem;color:var(--dim);">▲</span>
+      </div>
+    </div>
+    <div class="hist-body open" id="histBody"></div>
+  </div>
+</div>
+
+<script>
+let fullExpr='', runTotal=0, lastOp=null, lastNum='', didCalc=false;
+let sciStr='', sciSub='';
+let lang='mr', theme='light', mode='calc', histOpen=true, soundOn=true;
+let histList=[];
+const VER='2.1.0', DPWD='admin123';
+
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v!==null?JSON.parse(v):d;}catch(e){return d;}};
+
+const D={mr:['०','१','२','३','४','५','६','७','८','९'],hi:['०','१','२','३','४','५','६','७','८','९'],en:['0','1','2','3','4','5','6','7','8','9']};
+const L={
+  mr:{n:'कॅल्क्युलेटर',s:'Smart Calculator • स्मार्ट कॅल्क्युलेटर',c:'साफ',ht:'ߓ शेवटचे गणन (१५)',hc:'साफ करा',he:'अजून कोणतेही गणन नाही',hu:'← वापरा',cp:'ߓ Tap to copy'},
+  hi:{n:'कैलकुलेटर',s:'Smart Calculator • स्मार्ट कैलकुलेटर',c:'साफ़',ht:'ߓ पिछली गणनाएँ (15)',hc:'साफ़ करें',he:'अभी कोई गणना नहीं',hu:'← लें',cp:'ߓ कॉपी करें'},
+  en:{n:'Calculator',s:'Smart Marathi Calculator',c:'AC',ht:'ߓ History (Last 15)',hc:'Clear',he:'No history yet',hu:'← Use',cp:'ߓ Tap to copy'}
+};
+const THEME_BG={light:'#eef4ff',dark:'#1a1a2e',neon:'#0a0a0a',sunset:'#fff3e0'};
+
+const toL=s=>lang==='en'?String(s):String(s).replace(/[0-9]/g,c=>D[lang][+c]);
+const fmtOp=s=>s?String(s).replace(/\*/g,'×').replace(/\//g,'÷').replace(/-/g,'−'):'';
+const rnd=n=>Math.round(n*1e10)/1e10;
+const compute=(a,op,b)=>op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:b===0?Infinity:a/b;
+
+// ══ SOUND & HAPTICS ══
+let actx=null;
+function beep(){
+  if(navigator.vibrate) try{navigator.vibrate(10);}catch(e){}
+  if(!soundOn) return;
+  try{
+    if(!actx) actx=new(window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.type='sine'; o.frequency.value=520;
+    g.gain.setValueAtTime(0.04,actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+0.04);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime+0.04);
+  }catch(e){}
+}
+function toggleSound(){
+  soundOn=!soundOn; sv('soundOn',soundOn);
+  document.getElementById('sndBtn').textContent=soundOn?'ߔ':'ߔ';
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),1400);
+}
+function copyResult(){
+  const val=mode==='sci'?(sciStr||'0'):(didCalc?String(runTotal):(fullExpr||'0'));
+  if(navigator.clipboard) navigator.clipboard.writeText(val).then(()=>showToast('Copied: '+val));
+}
+
+// ══ BASIC CALC ══
+function draw(done=false){
+  if(mode!=='calc') return;
+  const exEl=document.getElementById('exprText'), sbEl=document.getElementById('subNum');
+  if(done){
+    exEl.textContent=toL(fmtOp(fullExpr));
+    sbEl.textContent=toL(String(runTotal));
+    sbEl.classList.add('ans');
+  } else {
+    exEl.textContent=fullExpr?toL(fmtOp(fullExpr)):'0';
+    if(lastOp&&lastNum===''){
+      sbEl.textContent=toL(String(runTotal)); sbEl.classList.remove('ans');
+    } else if(lastOp){
+      const p=compute(runTotal,lastOp,parseFloat(lastNum)||0);
+      sbEl.textContent=isFinite(p)?toL(String(rnd(p))):''; sbEl.classList.remove('ans');
+    } else {
+      sbEl.textContent=''; sbEl.classList.remove('ans');
+    }
+  }
+}
+function inputNum(n){
+  beep();
+  if(didCalc||fullExpr==='Error'){fullExpr='';lastOp=null;lastNum='';runTotal=0;didCalc=false;}
+  lastNum+=n; fullExpr+=n; draw();
+}
+function inputOp(op){
+  beep();
+  if(fullExpr===''||fullExpr==='Error') return;
+  if(didCalc){fullExpr=String(runTotal);didCalc=false;}
+  if(lastNum===''&&lastOp!==null){fullExpr=fullExpr.slice(0,-1)+op;lastOp=op;draw();return;}
+  if(lastOp!==null&&lastNum!==''){
+    const r=compute(runTotal,lastOp,parseFloat(lastNum));
+    if(!isFinite(r)){fullExpr='Error';draw();return;}
+    runTotal=rnd(r);
+  } else if(lastOp===null){runTotal=parseFloat(lastNum)||0;}
+  fullExpr+=op; lastOp=op; lastNum=''; draw();
+}
+function calculate(){
+  beep();
+  if(fullExpr===''||fullExpr==='Error'||lastOp===null||lastNum==='') return;
+  const r=compute(runTotal,lastOp,parseFloat(lastNum));
+  if(!isFinite(r)){fullExpr='Error';lastOp=null;lastNum='';draw();return;}
+  const res=rnd(r);
+  addHistory(fullExpr,String(res));
+  fullExpr=fullExpr+'='+res; runTotal=res; lastOp=null; lastNum=String(res); didCalc=true;
+  draw(true);
+}
+function clearAll(){beep();fullExpr='';lastOp=null;lastNum='';runTotal=0;didCalc=false;draw();}
+function backspace(){
+  beep();
+  if(didCalc||fullExpr==='Error'){clearAll();return;}
+  if(!fullExpr.length) return;
+  const lc=fullExpr.slice(-1); fullExpr=fullExpr.slice(0,-1);
+  if('+-*/'.includes(lc)){
+    lastOp=null; let i=fullExpr.length-1, num='';
+    while(i>=0&&!'+-*/'.includes(fullExpr[i])){num=fullExpr[i]+num;i--;}
+    lastNum=num; if(i>=0)lastOp=fullExpr[i]; recalc();
+  } else lastNum=lastNum.slice(0,-1);
+  draw();
+}
+function recalc(){
+  const p=fullExpr.split(/([+\-*/])/); let t=parseFloat(p[0])||0;
+  for(let i=1;i<p.length-1;i+=2) t=compute(t,p[i],parseFloat(p[i+1])||0);
+  runTotal=rnd(t);
+}
+function inputDot(){
+  beep();
+  if(didCalc||fullExpr==='Error'){clearAll();}
+  if(!lastNum.includes('.')){
+    if(lastNum===''){lastNum='0';fullExpr+='0';}
+    lastNum+='.'; fullExpr+='.';
+  }
+  draw();
+}
+function percent(){
+  beep();
+  if(lastNum!==''&&fullExpr!=='Error'){
+    const p=String(rnd(parseFloat(lastNum)/100));
+    fullExpr=fullExpr.slice(0,-lastNum.length)+p; lastNum=p; draw();
+  }
+}
+
+// ══ SCIENTIFIC ENGINE (FIXED) ══
+function drawSci(){
+  if(mode!=='sci') return;
+  document.getElementById('exprText').textContent=sciStr?toL(fmtOp(sciStr)):'0';
+  const sb=document.getElementById('subNum');
+  sb.textContent=sciSub?toL(fmtOp(sciSub)):'';
+  sb.classList.toggle('ans',Boolean(sciSub));
+}
+function sciAdd(ch){
+  beep();
+  if(sciStr==='Error') sciStr='';
+  if('+-*/'.includes(ch)){
+    if(!sciStr) sciStr='0';
+    if('+-*/'.includes(sciStr.slice(-1))) sciStr=sciStr.slice(0,-1);
+  }
+  sciStr+=ch; sciSub=''; drawSci();
+}
+function sciConst(c){
+  beep();
+  const val=c==='pi'?String(rnd(Math.PI)):String(rnd(Math.E));
+  if(sciStr==='Error'||sciStr==='0') sciStr='';
+  sciStr+=val; sciSub=''; drawSci();
+}
+function sciClear(){beep();sciStr='';sciSub='';drawSci();}
+function sciBack(){beep();if(sciStr==='Error'){sciClear();return;}sciStr=sciStr.slice(0,-1);drawSci();}
+function sciSafeEval(s){
+  if(!s) return 0;
+  if(!/^[0-9+\-*/.() ]+$/.test(s)) return NaN;
+  return Function('"use strict";return ('+s+')')();
+}
+function sciCalc(){
+  beep();
+  if(!sciStr||sciStr==='Error') return;
+  try{
+    const val=sciSafeEval(sciStr);
+    if(!isFinite(val)||isNaN(val)){sciStr='Error';sciSub='';drawSci();return;}
+    const r=rnd(val);
+    addHistory(sciStr,String(r));
+    sciSub=sciStr+' ='; sciStr=String(r); drawSci();
+  }catch(e){sciStr='Error';sciSub='';drawSci();}
+}
+function sciFn(fn){
+  beep();
+  let n;
+  try{n=sciSafeEval(sciStr||'0');}catch(e){n=NaN;}
+  if(!isFinite(n)||isNaN(n)){sciStr='Error';sciSub='';drawSci();return;}
+  let res, label='';
+  const toR=d=>d*Math.PI/180;
+  if(fn==='sin'){res=Math.sin(toR(n));label='sin('+n+'°)';}
+  else if(fn==='cos'){res=Math.cos(toR(n));label='cos('+n+'°)';}
+  else if(fn==='tan'){res=Math.abs(n%180)===90?Infinity:Math.tan(toR(n));label='tan('+n+'°)';}
+  else if(fn==='sqrt'){res=n<0?NaN:Math.sqrt(n);label='√('+n+')';}
+  else if(fn==='log'){res=n<=0?NaN:Math.log10(n);label='log('+n+')';}
+  else if(fn==='ln'){res=n<=0?NaN:Math.log(n);label='ln('+n+')';}
+  else if(fn==='sq'){res=n*n;label='('+n+')²';}
+  else if(fn==='cb'){res=n*n*n;label='('+n+')³';}
+  else if(fn==='inv'){res=n===0?Infinity:1/n;label='1/('+n+')';}
+  else if(fn==='abs'){res=Math.abs(n);label='|'+n+'|';}
+  else if(fn==='fact'){
+    if(n<0||n>170||!Number.isInteger(n)){res=NaN;}
+    else{res=1;for(let i=2;i<=n;i++)res*=i;}
+    label=n+'!';
+  }
+  if(!isFinite(res)||isNaN(res)){sciStr='Error';sciSub='';drawSci();return;}
+  res=rnd(res);
+  addHistory(label,String(res));
+  sciSub=label+' ='; sciStr=String(res); drawSci();
+}
+
+// ══ CURRENCY ══
+const RATES={USD:1,INR:85.5,EUR:0.92,GBP:0.79,JPY:154.2,AED:3.67,SAR:3.75,AUD:1.54,CAD:1.38};
+function convertCurrency(){
+  const amt=parseFloat(document.getElementById('curAmt').value);
+  const from=document.getElementById('curFrom').value;
+  const to=document.getElementById('curTo').value;
+  const resEl=document.getElementById('curResult2'), rateEl=document.getElementById('curRate');
+  if(isNaN(amt)||amt<0){resEl.value='';rateEl.textContent='योग्य रक्कम टाका';return;}
+  const out=(amt/RATES[from])*RATES[to];
+  const fmt=n=>n>=1?n.toFixed(2):n.toFixed(4);
+  resEl.value=fmt(out);
+  rateEl.textContent=`1 ${from} = ${fmt(RATES[to]/RATES[from])} ${to}`;
+}
+function swapCurrency(){
+  beep();
+  const f=document.getElementById('curFrom'), t=document.getElementById('curTo');
+  const tmp=f.value; f.value=t.value; t.value=tmp; convertCurrency();
+}
+function setCurAmt(v){beep();document.getElementById('curAmt').value=v;convertCurrency();}
+
+// ══ UNIT CONVERTER (NEW) ══
+const UNITS={
+  len:{km:1000,m:1,cm:0.01,ft:0.3048,inch:0.0254},
+  wt:{kg:1,g:0.001,lb:0.453592,ton:1000},
+  area:{'Sq.ft':1,'Sq.m':10.7639,Guntha:1089,Acre:43560},
+  temp:{'°C':'C','°F':'F',K:'K'}
+};
+function loadUnitOpts(){
+  const cat=document.getElementById('unitCat').value;
+  const keys=Object.keys(UNITS[cat]);
+  const uf=document.getElementById('unitFrom'), ut=document.getElementById('unitTo');
+  uf.innerHTML=keys.map(k=>`<option value="${k}">${k}</option>`).join('');
+  ut.innerHTML=keys.map(k=>`<option value="${k}">${k}</option>`).join('');
+  if(keys.length>1) ut.selectedIndex=1;
+  convertUnit();
+}
+function convertUnit(){
+  const cat=document.getElementById('unitCat').value;
+  const amt=parseFloat(document.getElementById('unitAmt').value);
+  const from=document.getElementById('unitFrom').value, to=document.getElementById('unitTo').value;
+  const outEl=document.getElementById('unitRes'), info=document.getElementById('unitInfo');
+  if(isNaN(amt)){outEl.value='';info.textContent='';return;}
+  let res;
+  if(cat==='temp'){
+    let c=from==='°C'?amt:from==='°F'?(amt-32)*5/9:amt-273.15;
+    res=to==='°C'?c:to==='°F'?c*9/5+32:c+273.15;
+  } else {
+    res=(amt*UNITS[cat][from])/UNITS[cat][to];
+  }
+  outEl.value=rnd(res);
+  info.textContent=`${amt} ${from} = ${rnd(res)} ${to}`;
+}
+function swapUnit(){
+  beep();
+  const f=document.getElementById('unitFrom'), t=document.getElementById('unitTo');
+  const tmp=f.value; f.value=t.value; t.value=tmp; convertUnit();
+}
+
+// ══ MODE / LANG / THEME ══
+function setMode(m){
+  beep(); mode=m;
+  document.querySelectorAll('.mb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('mb-'+m).classList.add('on');
+  document.getElementById('calcGrid').style.display=m==='calc'?'grid':'none';
+  document.getElementById('sciPanel').classList.toggle('show',m==='sci');
+  document.getElementById('curPanel').classList.toggle('show',m==='cur');
+  document.getElementById('unitPanel').classList.toggle('show',m==='unit');
+  document.getElementById('displayBox').style.display=(m==='calc'||m==='sci')?'flex':'none';
+  document.getElementById('histWrap').style.display=(m==='calc'||m==='sci')?'block':'none';
+  if(m==='calc') draw(didCalc);
+  if(m==='sci') drawSci();
+  if(m==='cur') convertCurrency();
+  if(m==='unit') convertUnit();
+}
+function setLang(l){
+  lang=l; sv('lang',l);
+  document.querySelectorAll('.lb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('lb-'+l).classList.add('on');
+  const lb=L[l];
+  document.getElementById('appName').textContent=lb.n;
+  document.getElementById('appSub').textContent=lb.s;
+  document.getElementById('lC').textContent=lb.c;
+  document.getElementById('histTitle').textContent=lb.ht;
+  document.getElementById('histClr').textContent=lb.hc;
+  document.getElementById('copyHint').textContent=lb.cp;
+  for(let i=0;i<=9;i++) document.getElementById('l'+i).textContent=D[l][i];
+  draw(didCalc); drawSci(); renderHist();
+}
+function setTheme(t){
+  theme=t; sv('theme',t);
+  document.documentElement.setAttribute('data-theme',t);
+  document.getElementById('metaTheme').setAttribute('content',THEME_BG[t]);
+  document.querySelectorAll('.th').forEach(b=>b.classList.remove('on'));
+  document.getElementById('th-'+t).classList.add('on');
+}
+
+// ══ 15-ITEM HISTORY ══
+function addHistory(expr,result){
+  histList.unshift({expr,result});
+  if(histList.length>15) histList.pop();
+  sv('histList',histList); renderHist();
+}
+function toggleHist(){
+  histOpen=!histOpen;
+  document.getElementById('histBody').classList.toggle('open',histOpen);
+  document.getElementById('histHead').classList.toggle('open',histOpen);
+  document.getElementById('histTog').textContent=histOpen?'▲':'▼';
+}
+function renderHist(){
+  const body=document.getElementById('histBody');
+  body.innerHTML='';
+  if(!histList.length){
+    body.innerHTML=`<div class="hist-empty">${L[lang].he}</div>`; return;
+  }
+  histList.forEach((h,idx)=>{
+    const div=document.createElement('div'); div.className='hist-item';
+    div.onclick=()=>{
+      if(mode==='sci'){sciStr=h.result;sciSub='';drawSci();}
+      else{fullExpr=h.result;lastOp=null;lastNum=h.result;runTotal=parseFloat(h.result)||0;didCalc=false;draw();}
+      showToast('Loaded!');
+    };
+    div.innerHTML=`<div class="hn">${idx+1}</div><div class="hc"><div class="he">${toL(fmtOp(h.expr))} =</div><div class="hr">${toL(h.result)}</div></div><div class="hu">${L[lang].hu}</div>`;
+    body.appendChild(div);
+  });
+}
+function clearHistory(){histList=[];sv('histList',[]);renderHist();}
+
+// ══ ADMIN ══
+let aIn=false;
+function openAdmin(){document.getElementById('adminOv').classList.add('show');document.getElementById('aErr').classList.remove('show');document.getElementById('pwdIn').value='';if(aIn)showP();else{document.getElementById('loginBox').style.display='block';document.getElementById('aPanel').classList.remove('show');}}
+function closeAdmin(){document.getElementById('adminOv').classList.remove('show');}
+function adminLogin(){if(document.getElementById('pwdIn').value===ld('adminPwd',DPWD)){aIn=true;showP();}else document.getElementById('aErr').classList.add('show');}
+function showP(){document.getElementById('loginBox').style.display='none';document.getElementById('aPanel').classList.add('show');document.getElementById('newVer').value=ld('appVer',VER);document.getElementById('aSucc').classList.remove('show');}
+function adminLogout(){aIn=false;closeAdmin();}
+function pushUpdate(){
+  const v=document.getElementById('newVer').value.trim(), m=document.getElementById('updMsg').value.trim(), p=document.getElementById('newPwd').value.trim();
+  if(v)sv('appVer',v); if(m)sv('updMsg',m); if(p)sv('adminPwd',p);
+  document.getElementById('vBadge').textContent='v'+(v||ld('appVer',VER));
+  if(m){const b=document.getElementById('uBanner');b.textContent='ߔ '+m+' — Tap!';b.classList.add('show');}
+  document.getElementById('aSucc').classList.add('show');
+}
+function applyUpdate(){document.getElementById('uBanner').classList.remove('show');location.reload();}
+function clearAllData(){if(confirm('सर्व data delete होईल?')){localStorage.clear();histList=[];renderHist();closeAdmin();location.reload();}}
+
+// ══ SERVICE WORKER (ONLY ON WEB, NOT LOCAL APK) ══
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')&&location.hostname!=='localhost'){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+
+// ══ KEYBOARD ══
+document.addEventListener('keydown',e=>{
+  if(mode!=='calc'&&mode!=='sci') return;
+  if(mode==='calc'){
+    if(e.key>='0'&&e.key<='9')inputNum(e.key);
+    else if('+-*/'.includes(e.key)){if(e.key==='/')e.preventDefault();inputOp(e.key);}
+    else if(e.key==='.'||e.key===',')inputDot();
+    else if(e.key==='Enter'||e.key==='=')calculate();
+    else if(e.key==='Backspace')backspace();
+    else if(e.key==='Escape')clearAll();
+  } else {
+    if(e.key>='0'&&e.key<='9')sciAdd(e.key);
+    else if('+-*/.'.includes(e.key)){if(e.key==='/')e.preventDefault();sciAdd(e.key);}
+    else if(e.key==='Enter'||e.key==='=')sciCalc();
+    else if(e.key==='Backspace')sciBack();
+    else if(e.key==='Escape')sciClear();
+  }
+});
+
+// ══ INIT ══
+(function(){
+  theme=ld('theme','light'); lang=ld('lang','mr'); histList=ld('histList',[]); soundOn=ld('soundOn',true);
+  document.getElementById('sndBtn').textContent=soundOn?'ߔ':'ߔ';
+  document.getElementById('vBadge').textContent='v'+ld('appVer',VER);
+  setTheme(theme); setLang(lang); loadUnitOpts(); convertCurrency(); renderHist();
+})();
+</script>
+</body>
+</html>

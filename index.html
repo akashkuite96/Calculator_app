@@ -10,6 +10,7 @@
   <link rel="apple-touch-icon" href="icon.svg"/>
   <link rel="manifest" href="manifest.json"/>
   <style>
+    /* ══ 10 THEMES ══ */
     [data-theme="light"]{
       --bg:#eef4ff; --card:#ffffff; --disp:#f5f8ff;
       --n:#e2ecff;  --n-sh:#9eb8e8;
@@ -17,10 +18,9 @@
       --eq:#10b981; --eq-sh:#047857;
       --sp:#dceaff; --sp-sh:#8fb0e3; --sp-txt:#1e56a0;
       --clr:#ffe0e0; --clr-sh:#e08a8a; --clr-txt:#c62828;
-      --txt:#1a2a4a; --dim:rgba(26,42,74,0.48);
+      --txt:#1a2a4a; --dim:rgba(26,42,74,0.52);
       --acc:#4a90e2; --bdr:rgba(74,144,226,0.22);
-      --hist:#eef4ff; --glow:rgba(74,144,226,0.22);
-      --cur:#4a90e2;
+      --hist:#eef4ff; --glow:rgba(74,144,226,0.22); --cur:#4a90e2;
     }
     [data-theme="dark"]{
       --bg:#1a1a2e; --card:#16213e; --disp:#0f3460;
@@ -29,10 +29,9 @@
       --eq:#e94560; --eq-sh:#9e1730;
       --sp:#26295c; --sp-sh:#111333; --sp-txt:#b39ddb;
       --clr:#521c2c; --clr-sh:#2b0a14; --clr-txt:#ff8a9e;
-      --txt:#eaeaea; --dim:rgba(234,234,234,0.48);
+      --txt:#eaeaea; --dim:rgba(234,234,234,0.52);
       --acc:#e94560; --bdr:rgba(233,69,96,0.25);
-      --hist:#16213e; --glow:rgba(233,69,96,0.28);
-      --cur:#e94560;
+      --hist:#16213e; --glow:rgba(233,69,96,0.28); --cur:#e94560;
     }
     [data-theme="neon"]{
       --bg:#0a0a0a; --card:#111111; --disp:#161616;
@@ -41,10 +40,9 @@
       --eq:#00e676; --eq-sh:#007a3d;
       --sp:#142b1e; --sp-sh:#06120b; --sp-txt:#00ff88;
       --clr:#380b18; --clr-sh:#1a030a; --clr-txt:#ff4d79;
-      --txt:#00ff88; --dim:rgba(0,255,136,0.48);
+      --txt:#00ff88; --dim:rgba(0,255,136,0.52);
       --acc:#00ff88; --bdr:rgba(0,255,136,0.28);
-      --hist:#111111; --glow:rgba(0,255,136,0.35);
-      --cur:#00ff88;
+      --hist:#111111; --glow:rgba(0,255,136,0.35); --cur:#00ff88;
     }
     [data-theme="sunset"]{
       --bg:#fff3e0; --card:#fffaf2; --disp:#ffeed4;
@@ -53,75 +51,153 @@
       --eq:#f4511e; --eq-sh:#a82c07;
       --sp:#ffd599; --sp-sh:#cc8425; --sp-txt:#8d2b00;
       --clr:#ffcdd2; --clr-sh:#d37a82; --clr-txt:#b71c1c;
-      --txt:#3e2723; --dim:rgba(62,39,35,0.48);
+      --txt:#3e2723; --dim:rgba(62,39,35,0.52);
       --acc:#ff6f00; --bdr:rgba(255,111,0,0.22);
-      --hist:#fff3e0; --glow:rgba(255,111,0,0.22);
-      --cur:#ff6f00;
+      --hist:#fff3e0; --glow:rgba(255,111,0,0.22); --cur:#ff6f00;
+    }
+    [data-theme="rose"]{
+      --bg:#fff0f5; --card:#ffffff; --disp:#ffe4ee;
+      --n:#ffd6e5;  --n-sh:#e08aa8;
+      --op:#ec4899; --op-sh:#a81c62; --op-txt:#fff;
+      --eq:#db2777; --eq-sh:#8f1149;
+      --sp:#fce7f3; --sp-sh:#d48fb3; --sp-txt:#9d174d;
+      --clr:#ffe4e6; --clr-sh:#dc8b93; --clr-txt:#be123c;
+      --txt:#4a152c; --dim:rgba(74,21,44,0.52);
+      --acc:#ec4899; --bdr:rgba(236,72,153,0.22);
+      --hist:#fff0f5; --glow:rgba(236,72,153,0.22); --cur:#ec4899;
+    }
+    [data-theme="ocean"]{
+      --bg:#061a26; --card:#0b2638; --disp:#082f49;
+      --n:#0f3854;  --n-sh:#041521;
+      --op:#0284c7; --op-sh:#034f78; --op-txt:#fff;
+      --eq:#06b6d4; --eq-sh:#087285;
+      --sp:#114263; --sp-sh:#072133; --sp-txt:#67e8f9;
+      --clr:#3f1928; --clr-sh:#1c0710; --clr-txt:#fda4af;
+      --txt:#e0f7ff; --dim:rgba(224,247,255,0.52);
+      --acc:#06b6d4; --bdr:rgba(6,182,212,0.25);
+      --hist:#0b2638; --glow:rgba(6,182,212,0.28); --cur:#06b6d4;
+    }
+    [data-theme="gold"]{
+      --bg:#12100b; --card:#1c1810; --disp:#241e12;
+      --n:#2b2416;  --n-sh:#0a0804;
+      --op:#d97706; --op-sh:#7c4102; --op-txt:#fff;
+      --eq:#f59e0b; --eq-sh:#9c6102;
+      --sp:#362b16; --sp-sh:#171106; --sp-txt:#fcd34d;
+      --clr:#421818; --clr-sh:#1c0606; --clr-txt:#fca5a5;
+      --txt:#fef3c7; --dim:rgba(254,243,199,0.52);
+      --acc:#f59e0b; --bdr:rgba(245,158,11,0.28);
+      --hist:#1c1810; --glow:rgba(245,158,11,0.3); --cur:#f59e0b;
+    }
+    [data-theme="lavender"]{
+      --bg:#f3e8ff; --card:#ffffff; --disp:#ede0ff;
+      --n:#e2d0ff;  --n-sh:#ab8ae0;
+      --op:#7c3aed; --op-sh:#4c1d95; --op-txt:#fff;
+      --eq:#9333ea; --eq-sh:#581c87;
+      --sp:#ebe0ff; --sp-sh:#b392eb; --sp-txt:#5b21b6;
+      --clr:#ffe4e6; --clr-sh:#d98b93; --clr-txt:#be123c;
+      --txt:#2e1065; --dim:rgba(46,16,101,0.52);
+      --acc:#7c3aed; --bdr:rgba(124,58,237,0.22);
+      --hist:#f3e8ff; --glow:rgba(124,58,237,0.22); --cur:#7c3aed;
+    }
+    [data-theme="forest"]{
+      --bg:#071e14; --card:#0c2b1d; --disp:#0d3524;
+      --n:#12422d;  --n-sh:#04120b;
+      --op:#059669; --op-sh:#02543a; --op-txt:#fff;
+      --eq:#10b981; --eq-sh:#046c4a;
+      --sp:#164d36; --sp-sh:#072417; --sp-txt:#6ee7b7;
+      --clr:#401820; --clr-sh:#1c070c; --clr-txt:#fda4af;
+      --txt:#d1fae5; --dim:rgba(209,250,229,0.52);
+      --acc:#10b981; --bdr:rgba(16,185,129,0.26);
+      --hist:#0c2b1d; --glow:rgba(16,185,129,0.28); --cur:#10b981;
+    }
+    [data-theme="coffee"]{
+      --bg:#f7efe5; --card:#fffbf5; --disp:#efe0ce;
+      --n:#e6d0b8;  --n-sh:#b8926a;
+      --op:#8d5524; --op-sh:#542f0f; --op-txt:#fff;
+      --eq:#6f4e37; --eq-sh:#3d281a;
+      --sp:#ead7c3; --sp-sh:#bfa080; --sp-txt:#5c3718;
+      --clr:#f9d6d5; --clr-sh:#d18e8c; --clr-txt:#9e2a2b;
+      --txt:#3b2314; --dim:rgba(59,35,20,0.52);
+      --acc:#8d5524; --bdr:rgba(141,85,36,0.24);
+      --hist:#f7efe5; --glow:rgba(141,85,36,0.22); --cur:#8d5524;
     }
 
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;}
     html,body{height:100%;overflow:hidden;}
-    body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:flex;justify-content:center;transition:background 0.25s;}
-    .app{width:100%;max-width:430px;height:100dvh;height:100vh;display:flex;flex-direction:column;padding:7px 10px;gap:5px;overflow:hidden;}
+    body{background:var(--bg);background-size:cover;background-position:center;background-repeat:no-repeat;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:flex;justify-content:center;transition:background-color 0.25s;position:relative;}
+    body.has-wp::before{content:'';position:fixed;inset:0;background:rgba(0,0,0,var(--wp-dim,0.35));pointer-events:none;z-index:0;}
+    .app{position:relative;z-index:1;width:100%;max-width:430px;height:100dvh;height:100vh;display:flex;flex-direction:column;padding:8px 10px;gap:6px;overflow:hidden;}
+
+    body.has-wp .bar,
+    body.has-wp .mode-bar,
+    body.has-wp .display,
+    body.has-wp .hist-head,
+    body.has-wp .hist-body,
+    body.has-wp .conv-panel,
+    body.has-wp .cash-panel{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0.93;}
+    body.has-wp .btn,
+    body.has-wp .sb{opacity:0.94;}
 
     /* TOP BAR */
     .topbar{display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
     .brand{display:flex;align-items:center;gap:7px;}
-    .mini-logo{width:28px;height:28px;border-radius:8px;box-shadow:0 3px 6px rgba(0,0,0,0.2);}
-    .appname{font-size:0.94rem;font-weight:800;color:var(--acc);line-height:1.1;}
-    .appsub{font-size:0.52rem;color:var(--dim);}
+    .mini-logo{width:30px;height:30px;border-radius:8px;box-shadow:0 3px 6px rgba(0,0,0,0.22);}
+    .appname{font-size:0.96rem;font-weight:800;color:var(--acc);line-height:1.1;}
+    .appsub{font-size:0.54rem;color:var(--dim);}
+    body.has-wp .appname{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,0.6);}
+    body.has-wp .appsub{color:rgba(255,255,255,0.82);text-shadow:0 1px 4px rgba(0,0,0,0.6);}
     .topright{display:flex;gap:4px;align-items:center;}
     .pill{font-size:0.55rem;color:var(--dim);background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:3px 7px;font-family:'Courier New',monospace;}
     .pill-btn{font-size:0.62rem;font-weight:800;color:var(--txt);background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:4px 8px;cursor:pointer;transition:transform 0.1s;}
     .pill-btn.on3d{background:var(--acc);color:#fff;border-color:transparent;box-shadow:0 3px 0 rgba(0,0,0,0.22);}
     .pill-btn:active{transform:translateY(2px);}
-    .ibtn{width:28px;height:28px;border-radius:50%;background:var(--card);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.8rem;color:var(--txt);transition:transform 0.12s;}
-    .ibtn:active{transform:scale(0.88);}
+    .ibtn{height:29px;padding:0 8px;border-radius:20px;background:var(--card);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;font-size:0.8rem;font-weight:700;color:var(--txt);transition:transform 0.12s;}
+    .ibtn:active{transform:scale(0.9);}
 
-    /* THEME & LANG BARS */
+    /* LANG BAR */
     .bar{display:flex;gap:3px;background:var(--card);border-radius:50px;padding:3px;border:1px solid var(--bdr);flex-shrink:0;}
-    .bar button{flex:1;border:none;border-radius:50px;padding:4px 2px;font-size:0.63rem;font-weight:700;cursor:pointer;background:transparent;color:var(--dim);transition:all 0.2s;font-family:inherit;white-space:nowrap;}
+    .bar button{flex:1;border:none;border-radius:50px;padding:5px 2px;font-size:0.66rem;font-weight:700;cursor:pointer;background:transparent;color:var(--dim);transition:all 0.2s;font-family:inherit;white-space:nowrap;}
     .bar button.on{background:var(--acc);color:#fff;box-shadow:0 2px 8px var(--glow);}
 
     /* CLEAR 4-OPTION MODE BAR */
     .mode-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card);border-radius:14px;padding:3px;border:1px solid var(--bdr);flex-shrink:0;}
-    .mb{border:none;border-radius:11px;padding:4px 2px;cursor:pointer;background:transparent;color:var(--dim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:inherit;transition:all 0.2s;}
+    .mb{border:none;border-radius:11px;padding:5px 2px;cursor:pointer;background:transparent;color:var(--dim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:inherit;transition:all 0.2s;}
     .mb .mi{font-size:0.95rem;line-height:1.1;}
-    .mb .mt{font-size:0.64rem;font-weight:800;line-height:1.15;white-space:nowrap;}
+    .mb .mt{font-size:0.62rem;font-weight:800;line-height:1.15;white-space:nowrap;}
     .mb.on{background:var(--acc);color:#fff;box-shadow:0 2px 8px var(--glow);}
 
     /* DISPLAY */
-    .display{background:var(--disp);border-radius:16px;border:1px solid var(--bdr);padding:9px 14px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;flex-shrink:0;min-height:68px;gap:2px;cursor:pointer;position:relative;transition:box-shadow 0.2s;}
+    .display{background:var(--disp);border-radius:16px;border:1px solid var(--bdr);padding:10px 14px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;flex-shrink:0;min-height:74px;gap:2px;cursor:pointer;position:relative;transition:box-shadow 0.2s;}
     [data-btn3d="on"] .display{box-shadow:inset 0 4px 10px rgba(0,0,0,0.12),inset 0 -2px 0 rgba(255,255,255,0.4),0 3px 8px rgba(0,0,0,0.08);}
     .copy-hint{position:absolute;top:5px;left:10px;font-size:0.55rem;color:var(--dim);}
-    .live-expr{font-size:1.72rem;font-weight:700;color:var(--txt);text-align:right;line-height:1.15;font-family:'Courier New',monospace;word-break:break-all;width:100%;}
-    .live-expr .cur{display:inline-block;width:2px;height:1.45rem;background:var(--cur);vertical-align:middle;margin-left:2px;animation:blink 1s step-end infinite;}
+    .live-expr{font-size:1.85rem;font-weight:700;color:var(--txt);text-align:right;line-height:1.15;font-family:'Courier New',monospace;word-break:break-all;width:100%;}
+    .live-expr .cur{display:inline-block;width:2px;height:1.5rem;background:var(--cur);vertical-align:middle;margin-left:2px;animation:blink 1s step-end infinite;}
     @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-    .sub-num{font-size:0.95rem;color:var(--dim);text-align:right;font-family:'Courier New',monospace;min-height:18px;}
+    .sub-num{font-size:1rem;color:var(--dim);text-align:right;font-family:'Courier New',monospace;min-height:18px;}
     .sub-num.ans{color:var(--acc);font-weight:800;}
 
-    /* BASIC CALC GRID - BIG BOLD SYMBOLS */
+    /* BASIC CALC GRID */
     .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);gap:8px;flex:1;min-height:0;padding-bottom:4px;}
-    .btn{border:none;border-radius:16px;width:100%;height:100%;font-family:inherit;font-size:clamp(1.35rem,6vw,1.75rem);font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;user-select:none;transition:transform 0.07s,box-shadow 0.07s;line-height:1;}
+    .btn{border:none;border-radius:16px;width:100%;height:100%;font-family:inherit;font-size:clamp(1.4rem,6.2vw,1.8rem);font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;user-select:none;transition:transform 0.07s,box-shadow 0.07s;line-height:1;}
     .bn{background:var(--n);color:var(--txt);--sh:var(--n-sh);}
-    .bo{background:var(--op);color:var(--op-txt);font-size:clamp(1.75rem,7.8vw,2.25rem);font-weight:800;--sh:var(--op-sh);}
-    .bs{background:var(--sp);color:var(--sp-txt);font-size:clamp(1.25rem,5.6vw,1.6rem);font-weight:800;--sh:var(--sp-sh);}
-    .bc{background:var(--clr);color:var(--clr-txt);font-size:clamp(0.95rem,4.2vw,1.15rem);font-weight:800;--sh:var(--clr-sh);}
-    .be{background:var(--eq);color:#fff;font-size:clamp(1.9rem,8.5vw,2.45rem);font-weight:900;--sh:var(--eq-sh);}
-    .bz{grid-column:span 2;justify-content:flex-start;padding-left:26px;}
+    .bo{background:var(--op);color:var(--op-txt);font-size:clamp(1.8rem,8vw,2.3rem);font-weight:800;--sh:var(--op-sh);}
+    .bs{background:var(--sp);color:var(--sp-txt);font-size:clamp(1.3rem,5.8vw,1.65rem);font-weight:800;--sh:var(--sp-sh);}
+    .bc{background:var(--clr);color:var(--clr-txt);font-size:clamp(0.95rem,4.2vw,1.18rem);font-weight:800;--sh:var(--clr-sh);}
+    .be{background:var(--eq);color:#fff;font-size:clamp(1.95rem,8.8vw,2.5rem);font-weight:900;--sh:var(--eq-sh);}
+    .bz{grid-column:span 2;justify-content:flex-start;padding-left:28px;}
 
     /* 3D BUTTON MODE */
     [data-btn3d="on"] .btn,
     [data-btn3d="on"] .sb,
-    [data-btn3d="on"] .qbtn,
-    [data-btn3d="on"] .swap-btn{
+    [data-btn3d="on"] .swap-btn,
+    [data-btn3d="on"] .cash-act-btn{
       background-image:linear-gradient(180deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.04) 52%, rgba(0,0,0,0.12) 100%);
       box-shadow:inset 0 2px 1px rgba(255,255,255,0.55), inset 0 -1px 2px rgba(0,0,0,0.12), 0 6px 0 var(--sh,rgba(0,0,0,0.28)), 0 8px 14px rgba(0,0,0,0.22);
     }
     [data-btn3d="on"] .btn:active,
     [data-btn3d="on"] .sb:active,
-    [data-btn3d="on"] .qbtn:active,
-    [data-btn3d="on"] .swap-btn:active{
+    [data-btn3d="on"] .swap-btn:active,
+    [data-btn3d="on"] .cash-act-btn:active{
       transform:translateY(5px);
       box-shadow:inset 0 1px 1px rgba(255,255,255,0.35), 0 1px 0 var(--sh,rgba(0,0,0,0.28)), 0 2px 4px rgba(0,0,0,0.18) !important;
     }
@@ -135,13 +211,39 @@
     .sci-panel.show{display:flex;}
     .sci-fn{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex-shrink:0;}
     .sci-pad{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);gap:6px;flex:1;min-height:0;}
-    .sci-pad .btn{font-size:clamp(1.2rem,5.2vw,1.5rem);}
-    .sci-pad .bo{font-size:clamp(1.55rem,6.8vw,2rem);}
-    .sci-pad .be{font-size:clamp(1.7rem,7.2vw,2.15rem);}
+    .sci-pad .btn{font-size:clamp(1.25rem,5.4vw,1.55rem);}
+    .sci-pad .bo{font-size:clamp(1.6rem,7vw,2.05rem);}
+    .sci-pad .be{font-size:clamp(1.75rem,7.5vw,2.2rem);}
     .sci-pad .bc{font-size:clamp(0.9rem,4vw,1.1rem);}
-    .sb{border:none;border-radius:11px;padding:7px 2px;font-family:'Courier New',monospace;font-size:0.86rem;font-weight:800;cursor:pointer;background:var(--sp);color:var(--sp-txt);--sh:var(--sp-sh);transition:transform 0.07s,box-shadow 0.07s;}
+    .sb{border:none;border-radius:11px;padding:8px 2px;font-family:'Courier New',monospace;font-size:0.86rem;font-weight:800;cursor:pointer;background:var(--sp);color:var(--sp-txt);--sh:var(--sp-sh);transition:transform 0.07s,box-shadow 0.07s;}
 
-    /* CONVERTER PANELS */
+    /* ══ CASH DENOMINATION PANEL ══ */
+    .cash-panel{display:none;flex-direction:column;gap:7px;flex:1;min-height:0;background:var(--card);border-radius:16px;border:1px solid var(--bdr);padding:10px;}
+    .cash-panel.show{display:flex;}
+    .cash-summary{background:var(--disp);border:1px solid var(--bdr);border-radius:14px;padding:9px 12px;flex-shrink:0;display:flex;flex-direction:column;gap:4px;}
+    .cash-top-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px;}
+    .cash-total{font-size:1.45rem;font-weight:900;color:var(--acc);font-family:'Courier New',monospace;}
+    .cash-cnt{font-size:0.72rem;font-weight:700;color:var(--txt);background:var(--n);padding:2px 8px;border-radius:20px;}
+    .cash-words{font-size:0.72rem;font-weight:700;color:var(--txt);line-height:1.3;}
+    .cash-actions{display:flex;gap:6px;margin-top:2px;}
+    .cash-act-btn{flex:1;border:none;border-radius:10px;padding:7px 4px;font-size:0.7rem;font-weight:800;cursor:pointer;font-family:inherit;}
+    .cash-copy{background:var(--op);color:var(--op-txt);--sh:var(--op-sh);}
+    .cash-clr{background:var(--clr);color:var(--clr-txt);--sh:var(--clr-sh);}
+
+    .cash-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px;}
+    .cash-row{display:flex;align-items:center;gap:6px;background:var(--disp);border:1px solid var(--bdr);border-radius:12px;padding:5px 8px;}
+    .note-badge{min-width:62px;text-align:center;font-size:0.8rem;font-weight:900;padding:6px 4px;border-radius:8px;color:#fff;font-family:'Courier New',monospace;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.2);}
+    .cash-x{font-size:0.85rem;font-weight:800;color:var(--dim);}
+    .cash-inp{width:68px;background:var(--card);border:1px solid var(--bdr);border-radius:8px;padding:6px 6px;text-align:center;font-size:0.95rem;font-weight:800;color:var(--txt);font-family:'Courier New',monospace;outline:none;}
+    .cash-inp:focus{border-color:var(--acc);}
+    .cash-row-tot{flex:1;text-align:right;font-size:0.88rem;font-weight:800;color:var(--txt);font-family:'Courier New',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .cash-del{border:none;background:var(--clr);color:var(--clr-txt);width:24px;height:24px;border-radius:50%;font-size:0.7rem;font-weight:900;cursor:pointer;flex-shrink:0;}
+
+    .custom-note-bar{display:flex;gap:6px;flex-shrink:0;padding-top:2px;}
+    .custom-note-inp{flex:1;min-width:0;background:var(--disp);border:1px solid var(--bdr);border-radius:10px;padding:8px 10px;font-size:0.82rem;font-weight:700;color:var(--txt);outline:none;font-family:'Courier New',monospace;}
+    .custom-note-btn{border:none;border-radius:10px;padding:8px 12px;background:var(--eq);color:#fff;font-size:0.74rem;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap;}
+
+    /* UNIT CONVERTER PANEL */
     .conv-panel{display:none;flex-direction:column;gap:8px;flex:1;background:var(--card);border-radius:16px;border:1px solid var(--bdr);padding:12px;overflow-y:auto;}
     .conv-panel.show{display:flex;}
     .conv-title{font-size:0.88rem;font-weight:800;color:var(--acc);}
@@ -150,10 +252,7 @@
     .cur-sel{background:var(--sp);border:1px solid var(--bdr);border-radius:10px;padding:10px 6px;color:var(--sp-txt);font-size:0.78rem;font-weight:700;outline:none;max-width:135px;}
     .swap-row{display:flex;justify-content:center;gap:8px;align-items:center;}
     .swap-btn{background:var(--sp);color:var(--sp-txt);--sh:var(--sp-sh);border:none;border-radius:20px;padding:7px 18px;font-size:0.76rem;font-weight:800;cursor:pointer;}
-    .quick-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
-    .qbtn{border:none;border-radius:10px;padding:8px 4px;font-size:0.76rem;font-weight:800;background:var(--n);color:var(--txt);--sh:var(--n-sh);cursor:pointer;}
     .cur-rate{font-size:0.76rem;color:var(--acc);text-align:center;font-weight:700;}
-    .cur-note{font-size:0.64rem;color:var(--dim);text-align:center;}
 
     /* HISTORY */
     .hist-wrap{flex-shrink:0;}
@@ -173,12 +272,32 @@
     .hr{font-size:0.86rem;font-weight:700;color:var(--txt);font-family:'Courier New',monospace;}
     .hu{font-size:0.56rem;color:var(--acc);font-weight:700;}
 
-    /* ADMIN & TOAST */
-    .ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:999;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+    /* SETTINGS MODAL */
+    .ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.78);z-index:999;align-items:center;justify-content:center;backdrop-filter:blur(5px);}
     .ov.show{display:flex;}
-    .abox{background:var(--card);border-radius:20px;padding:20px;width:296px;max-width:92vw;border:1px solid var(--bdr);}
-    .abox h2{font-size:0.95rem;color:var(--acc);margin-bottom:6px;}
-    .abox p{font-size:0.7rem;color:var(--dim);margin-bottom:10px;}
+    .sbox{background:var(--card);border-radius:22px;padding:16px;width:340px;max-width:94vw;max-height:88dvh;overflow-y:auto;border:1px solid var(--bdr);box-shadow:0 16px 40px rgba(0,0,0,0.4);}
+    .s-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+    .s-head h2{font-size:1rem;font-weight:800;color:var(--acc);}
+    .s-close{border:none;background:var(--n);color:var(--txt);width:28px;height:28px;border-radius:50%;font-weight:800;cursor:pointer;}
+    .s-tabs{display:flex;gap:4px;background:var(--disp);padding:3px;border-radius:12px;margin-bottom:12px;}
+    .s-tab{flex:1;border:none;padding:7px 4px;border-radius:9px;font-size:0.72rem;font-weight:800;cursor:pointer;background:transparent;color:var(--dim);font-family:inherit;}
+    .s-tab.on{background:var(--acc);color:#fff;}
+
+    .sec-lbl{font-size:0.72rem;font-weight:800;color:var(--txt);margin:8px 0 6px;display:block;}
+    .theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px;}
+    .th-card{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:11px;border:2px solid var(--bdr);background:var(--disp);cursor:pointer;font-size:0.72rem;font-weight:700;color:var(--txt);font-family:inherit;text-align:left;}
+    .th-card.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--glow);}
+    .th-dot{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,0.15);flex-shrink:0;position:relative;overflow:hidden;}
+    .th-dot::after{content:'';position:absolute;right:0;top:0;bottom:0;width:50%;background:var(--c2);}
+
+    .wp-card{background:var(--disp);border:1px solid var(--bdr);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+    .wp-btns{display:flex;gap:6px;}
+    .wp-btn{flex:1;padding:9px 6px;border:none;border-radius:10px;font-size:0.72rem;font-weight:800;cursor:pointer;font-family:inherit;}
+    .wp-pick{background:var(--acc);color:#fff;}
+    .wp-rem{background:var(--clr);color:var(--clr-txt);}
+    .wp-slider-row{display:flex;align-items:center;gap:8px;font-size:0.68rem;color:var(--txt);font-weight:700;}
+    .wp-slider-row input{flex:1;accent-color:var(--acc);}
+
     .ainp,.asec input,.asec textarea{width:100%;background:var(--disp);border:1px solid var(--bdr);border-radius:9px;padding:8px 10px;color:var(--txt);font-size:0.85rem;margin-bottom:8px;outline:none;font-family:inherit;}
     .asec label{font-size:0.65rem;color:var(--dim);display:block;margin-bottom:2px;}
     .arow{display:flex;gap:7px;}
@@ -203,31 +322,63 @@
 
 <div class="ubanner" id="uBanner" onclick="applyUpdate()">ߔ नवीन Update — Tap करा!</div>
 <div class="toast" id="toast">Copied!</div>
+<input type="file" id="wpInput" accept="image/*" style="display:none" onchange="handleWallpaper(event)"/>
 
-<!-- Admin Modal -->
-<div class="ov" id="adminOv">
-  <div class="abox">
-    <div id="loginBox">
-      <h2>ߔ Admin Login</h2>
-      <p>Master Password टाका (Default: admin123)</p>
-      <input class="ainp" type="password" id="pwdIn" placeholder="Password..." onkeydown="if(event.key==='Enter')adminLogin()"/>
-      <div class="arow">
-        <button class="abtn p" onclick="adminLogin()">Login</button>
-        <button class="abtn s" onclick="closeAdmin()">बंद</button>
-      </div>
-      <div class="aerr" id="aErr">❌ चुकीचा Password!</div>
+<!-- SETTINGS & THEME MODAL -->
+<div class="ov" id="settingsOv" onclick="if(event.target===this)closeSettings()">
+  <div class="sbox">
+    <div class="s-head">
+      <h2>⚙️ Settings & Themes</h2>
+      <button class="s-close" onclick="closeSettings()">✕</button>
     </div>
-    <div class="apanel" id="aPanel">
-      <h2>⚙️ Master Control</h2>
-      <div class="asec"><label>ߓ Version</label><input type="text" id="newVer" placeholder="2.3.0"/></div>
-      <div class="asec"><label>ߓ Update Message</label><textarea id="updMsg" rows="2"></textarea></div>
-      <div class="asec"><label>ߔ नवीन Password</label><input type="password" id="newPwd" placeholder="Optional"/></div>
-      <div class="aacts">
-        <button class="afbtn as-b" onclick="pushUpdate()">ߚ Save & Update</button>
-        <button class="afbtn al-b" onclick="adminLogout()">ߚ Logout & बंद</button>
-        <button class="afbtn ad-b" onclick="clearAllData()">ߗ️ सर्व Data साफ</button>
+
+    <div class="s-tabs">
+      <button class="s-tab on" id="st-theme-btn" onclick="switchSetTab('theme')">ߎ १० थीम्स & वॉलपेपर</button>
+      <button class="s-tab"    id="st-admin-btn" onclick="switchSetTab('admin')">ߔ Admin</button>
+    </div>
+
+    <!-- TAB 1: 10 THEMES + GALLERY WALLPAPER -->
+    <div id="tabTheme">
+      <span class="sec-lbl">ߎ १० थीम्स मधून निवडा:</span>
+      <div class="theme-grid" id="themeGrid"></div>
+
+      <span class="sec-lbl">ߖ️ Custom Wallpaper (गॅलरीमधून):</span>
+      <div class="wp-card">
+        <div class="wp-btns">
+          <button class="wp-btn wp-pick" onclick="document.getElementById('wpInput').click()">ߓ गॅलरीतून फोटो निवडा</button>
+          <button class="wp-btn wp-rem"  onclick="removeWallpaper()">ߗ️ काढा</button>
+        </div>
+        <div class="wp-slider-row">
+          <span>अंधार (Dim):</span>
+          <input type="range" id="wpDimSlider" min="0" max="75" value="35" oninput="setWpDim(this.value)"/>
+          <span id="wpDimVal">35%</span>
+        </div>
       </div>
-      <div class="asucc" id="aSucc">✅ Saved!</div>
+
+      <button class="afbtn as-b" style="width:100%;" onclick="closeSettings()">✅ Done (बंद करा)</button>
+    </div>
+
+    <!-- TAB 2: ADMIN PANEL -->
+    <div id="tabAdmin" style="display:none;">
+      <div id="loginBox">
+        <p style="font-size:0.72rem;color:var(--dim);margin-bottom:8px;">Master Password टाका (Default: admin123)</p>
+        <input class="ainp" type="password" id="pwdIn" placeholder="Password..." onkeydown="if(event.key==='Enter')adminLogin()"/>
+        <div class="arow">
+          <button class="abtn p" onclick="adminLogin()">Login</button>
+        </div>
+        <div class="aerr" id="aErr">❌ चुकीचा Password!</div>
+      </div>
+      <div class="apanel" id="aPanel">
+        <div class="asec"><label>ߓ Version</label><input type="text" id="newVer" placeholder="2.5.0"/></div>
+        <div class="asec"><label>ߓ Update Message</label><textarea id="updMsg" rows="2"></textarea></div>
+        <div class="asec"><label>ߔ नवीन Password</label><input type="password" id="newPwd" placeholder="Optional"/></div>
+        <div class="aacts">
+          <button class="afbtn as-b" onclick="pushUpdate()">ߚ Save & Update</button>
+          <button class="afbtn al-b" onclick="adminLogout()">ߚ Logout</button>
+          <button class="afbtn ad-b" onclick="clearAllData()">ߗ️ सर्व Data साफ</button>
+        </div>
+        <div class="asucc" id="aSucc">✅ Saved!</div>
+      </div>
     </div>
   </div>
 </div>
@@ -244,18 +395,10 @@
     </div>
     <div class="topright">
       <button class="pill-btn on3d" id="btn3d" onclick="toggle3D()">ߧ 3D</button>
-      <span class="pill" id="vBadge">v2.3.0</span>
+      <span class="pill" id="vBadge">v2.5.0</span>
       <div class="ibtn" id="sndBtn" onclick="toggleSound()" title="Sound">ߔ</div>
-      <div class="ibtn" onclick="openAdmin()" title="Admin">⚙️</div>
+      <div class="ibtn" onclick="openSettings()" title="Themes & Settings">ߎ⚙️</div>
     </div>
-  </div>
-
-  <!-- Theme Bar -->
-  <div class="bar">
-    <button class="th on" id="th-light"  onclick="setTheme('light')">☀️ Light</button>
-    <button class="th"    id="th-dark"   onclick="setTheme('dark')">ߌ Dark</button>
-    <button class="th"    id="th-neon"   onclick="setTheme('neon')">ߒ Neon</button>
-    <button class="th"    id="th-sunset" onclick="setTheme('sunset')">ߌ Sunset</button>
   </div>
 
   <!-- Lang Bar -->
@@ -273,8 +416,8 @@
     <button class="mb" id="mb-sci" onclick="setMode('sci')">
       <span class="mi">ߓ</span><span class="mt" id="mSci">सायंटिफिक</span>
     </button>
-    <button class="mb" id="mb-cur" onclick="setMode('cur')">
-      <span class="mi">ߒ</span><span class="mt" id="mCur">चलन बदल</span>
+    <button class="mb" id="mb-cash" onclick="setMode('cash')">
+      <span class="mi">ߒ</span><span class="mt" id="mCash">नोटा मोजणी</span>
     </button>
     <button class="mb" id="mb-unit" onclick="setMode('unit')">
       <span class="mi">ߓ</span><span class="mt" id="mUnit">मोजमाप</span>
@@ -350,53 +493,31 @@
     </div>
   </div>
 
-  <!-- Currency Panel -->
-  <div class="conv-panel" id="curPanel">
-    <div class="conv-title" id="curTitle">ߒ चलन रूपांतरण (Currency Converter)</div>
-    <div class="cur-row">
-      <input class="cur-inp" type="number" id="curAmt" value="100" oninput="convertCurrency()"/>
-      <select class="cur-sel" id="curFrom" onchange="convertCurrency()">
-        <option value="INR">₹ INR (रुपये)</option>
-        <option value="USD">$ USD (डॉलर)</option>
-        <option value="EUR">€ EUR (युरो)</option>
-        <option value="GBP">£ GBP (पाउंड)</option>
-        <option value="AED">د AED (दिरहम)</option>
-        <option value="SAR">SR SAR (रियाल)</option>
-        <option value="JPY">¥ JPY (येन)</option>
-        <option value="AUD">A$ AUD</option>
-        <option value="CAD">C$ CAD</option>
-      </select>
+  <!-- Cash Denomination Panel (with Custom Notes) -->
+  <div class="cash-panel" id="cashPanel">
+    <div class="cash-summary">
+      <div class="cash-top-row">
+        <div class="cash-total" id="cashGrandTotal">₹ 0</div>
+        <div class="cash-cnt" id="cashTotalNotes">नोटा: 0</div>
+      </div>
+      <div class="cash-words" id="cashWords">शून्य रुपये</div>
+      <div class="cash-actions">
+        <button class="cash-act-btn cash-copy" id="cashCopyBtn" onclick="copyCashSlip()">ߓ हिशोब Copy करा</button>
+        <button class="cash-act-btn cash-clr"  id="cashClrBtn"  onclick="clearCash()">ߗ️ साफ करा</button>
+      </div>
     </div>
-    <div class="swap-row">
-      <button class="swap-btn" id="curSwapBtn" onclick="swapCurrency()">⇄ अदलाबदल करा (Swap)</button>
+
+    <div class="cash-list" id="cashList"></div>
+
+    <div class="custom-note-bar">
+      <input class="custom-note-inp" type="number" id="customNoteIn" placeholder="नवीन नोट (उदा. 2000, 50000)" onkeydown="if(event.key==='Enter')addCustomNote()"/>
+      <button class="custom-note-btn" id="addNoteBtn" onclick="addCustomNote()">➕ Custom Note</button>
     </div>
-    <div class="cur-row">
-      <input class="cur-inp" id="curResult2" readonly placeholder="Result"/>
-      <select class="cur-sel" id="curTo" onchange="convertCurrency()">
-        <option value="USD">$ USD (डॉलर)</option>
-        <option value="INR">₹ INR (रुपये)</option>
-        <option value="EUR">€ EUR (युरो)</option>
-        <option value="GBP">£ GBP (पाउंड)</option>
-        <option value="AED">د AED (दिरहम)</option>
-        <option value="SAR">SR SAR (रियाल)</option>
-        <option value="JPY">¥ JPY (येन)</option>
-        <option value="AUD">A$ AUD</option>
-        <option value="CAD">C$ CAD</option>
-      </select>
-    </div>
-    <div class="quick-row">
-      <button class="qbtn" onclick="setCurAmt(100)">100</button>
-      <button class="qbtn" onclick="setCurAmt(500)">500</button>
-      <button class="qbtn" onclick="setCurAmt(1000)">1000</button>
-      <button class="qbtn" onclick="setCurAmt(5000)">5000</button>
-    </div>
-    <div class="cur-rate" id="curRate"></div>
-    <div class="cur-note">* Offline approximate reference rates</div>
   </div>
 
   <!-- Unit Converter Panel -->
   <div class="conv-panel" id="unitPanel">
-    <div class="conv-title" id="unitTitle">ߓ मोजमाप व एकक बदल (Unit Converter)</div>
+    <div class="conv-title" id="unitTitle">ߓ मोजमाप व एकक बदल (Units)</div>
     <select class="cur-sel" id="unitCat" style="max-width:100%;width:100%;" onchange="loadUnitOpts()">
       <option value="len">ߓ लांबी / अंतर (Length: km, m, ft, inch)</option>
       <option value="wt">⚖️ वजन (Weight: kg, g, lb, ton)</option>
@@ -408,7 +529,7 @@
       <select class="cur-sel" id="unitFrom" onchange="convertUnit()"></select>
     </div>
     <div class="swap-row">
-      <button class="swap-btn" id="unitSwapBtn" onclick="swapUnit()">⇄ अदलाबदल करा (Swap)</button>
+      <button class="swap-btn" id="unitSwapBtn" onclick="swapUnit()">⇄ अदलाबदल करा</button>
     </div>
     <div class="cur-row">
       <input class="cur-inp" id="unitRes" readonly placeholder="Result"/>
@@ -435,52 +556,286 @@ let fullExpr='', runTotal=0, lastOp=null, lastNum='', didCalc=false;
 let sciStr='', sciSub='', sciDone=false;
 let lang='mr', theme='light', mode='calc', histOpen=true, soundOn=true, btn3d=true;
 let histList=[];
-const VER='2.3.0', DPWD='admin123';
+const DEFAULT_NOTES=[500,200,100,50,20,10,5,2,1];
+let customNotes=[], cashCounts={};
+const VER='2.5.0', DPWD='admin123';
 
-const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}};
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v!==null?JSON.parse(v):d;}catch(e){return d;}};
+
+// ══ 10 THEMES ══
+const THEMES=[
+  {id:'light',    name:'☀️ Light',    c1:'#eef4ff', c2:'#4a90e2'},
+  {id:'dark',     name:'ߌ Dark',     c1:'#1a1a2e', c2:'#e94560'},
+  {id:'neon',     name:'ߒ Neon',     c1:'#0a0a0a', c2:'#00ff88'},
+  {id:'sunset',   name:'ߌ Sunset',   c1:'#fff3e0', c2:'#ff6f00'},
+  {id:'rose',     name:'ߌ Rose',     c1:'#fff0f5', c2:'#ec4899'},
+  {id:'ocean',    name:'ߌ Ocean',    c1:'#061a26', c2:'#06b6d4'},
+  {id:'gold',     name:'ߑ Gold',     c1:'#12100b', c2:'#f59e0b'},
+  {id:'lavender', name:'ߒ Lavender', c1:'#f3e8ff', c2:'#7c3aed'},
+  {id:'forest',   name:'ߌ Forest',   c1:'#071e14', c2:'#10b981'},
+  {id:'coffee',   name:'☕ Coffee',   c1:'#f7efe5', c2:'#8d5524'}
+];
+
+const NOTE_COLORS={500:'#546e7a',200:'#ef6c00',100:'#7e57c2',50:'#0097a7',20:'#9e9d24',10:'#6d4c41',5:'#388e3c',2:'#5c6bc0',1:'#455a64'};
 
 const D={mr:['०','१','२','३','४','५','६','७','८','९'],hi:['०','१','२','३','४','५','६','७','८','९'],en:['0','1','2','3','4','5','6','7','8','9']};
 const L={
   mr:{
     n:'कॅल्क्युलेटर',s:'Smart 3D Calculator',c:'साफ',
-    mc:'कॅल्क्युलेटर',ms:'सायंटिफिक',mcu:'चलन बदल',mu:'मोजमाप',
-    ct:'ߒ चलन रूपांतरण (Currency)',ut:'ߓ मोजमाप व एकक बदल (Units)',sw:'⇄ अदलाबदल करा',
+    mc:'कॅल्क्युलेटर',ms:'सायंटिफिक',mca:'नोटा मोजणी',mu:'मोजमाप',
+    ut:'ߓ मोजमाप व एकक बदल (Units)',sw:'⇄ अदलाबदल करा',
+    cc:'ߓ हिशोब Copy करा',cl:'ߗ️ साफ करा',cn:'नवीन नोट (उदा. 2000)',an:'➕ Custom Note',nl:'नोटा:',
     ht:'ߓ शेवटचे गणन (१५)',hc:'साफ करा',he:'अजून कोणतेही गणन नाही',hu:'← वापरा',cp:'ߓ Tap to copy'
   },
   hi:{
     n:'कैलकुलेटर',s:'Smart 3D Calculator',c:'साफ़',
-    mc:'कैलकुलेटर',ms:'साइंटिफिक',mcu:'मुद्रा बदल',mu:'माप-तौल',
-    ct:'ߒ मुद्रा रूपांतरण (Currency)',ut:'ߓ माप और इकाई बदल (Units)',sw:'⇄ बदलें (Swap)',
+    mc:'कैलकुलेटर',ms:'साइंटिफिक',mca:'नोट गिनती',mu:'माप-तौल',
+    ut:'ߓ माप और इकाई बदल (Units)',sw:'⇄ बदलें (Swap)',
+    cc:'ߓ हिसाब Copy करें',cl:'ߗ️ साफ़ करें',cn:'नया नोट (जैसे 2000)',an:'➕ Custom Note',nl:'नोट:',
     ht:'ߓ पिछली गणनाएँ (15)',hc:'साफ़ करें',he:'अभी कोई गणना नहीं',hu:'← लें',cp:'ߓ कॉपी करें'
   },
   en:{
     n:'Calculator',s:'Smart 3D Calculator',c:'AC',
-    mc:'Calculator',ms:'Scientific',mcu:'Currency',mu:'Units',
-    ct:'ߒ Currency Converter',ut:'ߓ Unit Converter',sw:'⇄ Swap',
+    mc:'Calculator',ms:'Scientific',mca:'Cash Count',mu:'Units',
+    ut:'ߓ Unit Converter',sw:'⇄ Swap',
+    cc:'ߓ Copy Slip',cl:'ߗ️ Clear All',cn:'Custom note (e.g. 2000)',an:'➕ Custom Note',nl:'Notes:',
     ht:'ߓ History (Last 15)',hc:'Clear',he:'No history yet',hu:'← Use',cp:'ߓ Tap to copy'
   }
 };
-const THEME_BG={light:'#eef4ff',dark:'#1a1a2e',neon:'#0a0a0a',sunset:'#fff3e0'};
 
 const toL=s=>lang==='en'?String(s):String(s).replace(/[0-9]/g,c=>D[lang][+c]);
 const fmtOp=s=>s?String(s).replace(/\*/g,'×').replace(/\//g,'÷').replace(/-/g,'−'):'';
 const rnd=n=>Math.round(n*1e10)/1e10;
+const fmtIN=n=>Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
 const compute=(a,op,b)=>op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:b===0?Infinity:a/b;
 
-// ══ 3D BUTTON TOGGLE ══
+// ══ NUMBER TO WORDS (MR / HI / EN - INDIAN SYSTEM) ══
+const MR_W=['शून्य','एक','दोन','तीन','चार','पाच','सहा','सात','आठ','नऊ','दहा','अकरा','बारा','तेरा','चौदा','पंधरा','सोळा','सतरा','अठरा','एकोणीस','वीस','एकवीस','बावीस','तेवीस','चोवीस','पंचवीस','सव्वीस','सत्तावीस','अठ्ठावीस','एकोणतीस','तीस','एकतीस','बत्तीस','तेहतीस','चौतीस','पस्तीस','छत्तीस','सदतीस','अडतीस','एकोणचाळीस','चाळीस','एकेचाळीस','बेचाळीस','त्रेचाळीस','चव्वेचाळीस','पंचेचाळीस','सेहेचाळीस','सत्तेचाळीस','अठ्ठेचाळीस','एकोणपन्नास','पन्नास','एकावन्न','बावन्न','त्रेपन्न','चौपन्न','पंचावन्न','छप्पन्न','सत्तावन्न','अठ्ठावन्न','एकोणसाठ','साठ','एकसष्ठ','बासष्ठ','त्रेसष्ठ','चौसष्ठ','पासष्ठ','सहासष्ठ','सदुसष्ठ','अडुसष्ठ','एकोणसत्तर','सत्तर','एक्काहत्तर','बाहत्तर','त्र्याहत्तर','चौऱ्याहत्तर','पंच्याहत्तर','शहात्तर','सत्त्याहत्तर','अठ्ठ्याहत्तर','एकोणऐंशी','ऐंशी','एक्क्याऐंशी','ब्याऐंशी','त्र्याऐंशी','चौऱ्याऐंशी','पंच्याऐंशी','शहाऐंशी','सत्त्याऐंशी','अठ्ठ्याऐंशी','एकोणनव्वद','नव्वद','एक्क्याण्णव','ब्याण्णव','त्र्याण्णव','चौऱ्याण्णव','पंच्याण्णव','शहाण्णव','सत्त्याण्णव','अठ्ठ्याण्णव','नव्याण्णव'];
+const MR_H=['','शंभर','दोनशे','तीनशे','चारशे','पाचशे','सहाशे','सातशे','आठशे','नऊशे'];
+const HI_W=['शून्य','एक','दो','तीन','चार','पाँच','छह','सात','आठ','नौ','दस','ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस','इक्कीस','बाईस','तेईस','चौबीस','पच्चीस','छब्बीस','सत्ताईस','अट्ठाईस','उनतीस','तीस','इकतीस','बत्तीस','तैंतीस','चौंतीस','पैंतीस','छत्तीस','सैंतीस','अड़तीस','उनतालीस','चालीस','इकतालीस','बयालीस','तैंतालीस','चौवालीस','पैंतालीस','छियालीस','सैंतालीस','अड़तालीस','उनचास','पचास','इक्यावन','बावन','तिरपन','चौवन','पचपन','छप्पन','सत्तावन','अट्ठावन','उनसठ','साठ','इकसठ','बासठ','तिरसठ','चौंसठ','पैंसठ','छियासठ','सड़सठ','अड़सठ','उनहत्तर','सत्तर','इकहत्तर','बहत्तर','तिहत्तर','चौहत्तर','पचहत्तर','छिहत्तर','सतहत्तर','अठहत्तर','उनासी','अस्सी','इक्यासी','बयासी','तिरासी','चौरासी','पचासी','छियासी','सत्तासी','अठासी','नवासी','नब्बे','इक्यानवे','बानवे','तिरानवे','चौरानवे','पचानवे','छियानवे','सत्तानवे','अट्ठानवे','निन्यानवे'];
+const EN_19=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+const EN_T=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+
+function twoDigitsEN(n){return n<20?EN_19[n]:EN_T[Math.floor(n/10)]+(n%10?' '+EN_19[n%10]:'');}
+function numToWords(num,l){
+  const n=Math.floor(num);
+  if(n===0) return l==='mr'?'शून्य रुपये':l==='hi'?'शून्य रुपये':'Zero Rupees';
+  if(n>999999999) return fmtIN(num)+(l==='en'?' Rupees':' रुपये');
+  const cr=Math.floor(n/10000000), lk=Math.floor((n%10000000)/100000), th=Math.floor((n%100000)/1000), hd=Math.floor((n%1000)/100), rm=n%100;
+  let out=[];
+  if(l==='mr'){
+    if(cr) out.push(MR_W[cr]+' कोटी');
+    if(lk) out.push(MR_W[lk]+' लाख');
+    if(th) out.push(MR_W[th]+' हजार');
+    if(hd) out.push(rm? (hd===1?'एकशे':MR_H[hd]) : MR_H[hd]);
+    if(rm) out.push(MR_W[rm]);
+    return out.join(' ')+' रुपये';
+  } else if(l==='hi'){
+    if(cr) out.push(HI_W[cr]+' करोड़');
+    if(lk) out.push(HI_W[lk]+' लाख');
+    if(th) out.push(HI_W[th]+' हज़ार');
+    if(hd) out.push(HI_W[hd]+' सौ');
+    if(rm) out.push(HI_W[rm]);
+    return out.join(' ')+' रुपये';
+  } else {
+    if(cr) out.push(twoDigitsEN(cr)+' Crore');
+    if(lk) out.push(twoDigitsEN(lk)+' Lakh');
+    if(th) out.push(twoDigitsEN(th)+' Thousand');
+    if(hd) out.push(EN_19[hd]+' Hundred');
+    if(rm) out.push(twoDigitsEN(rm));
+    return out.join(' ')+' Rupees';
+  }
+}
+
+// ══ CASH DENOMINATION ENGINE ══
+function allNotes(){
+  const merged=[...DEFAULT_NOTES, ...customNotes];
+  return merged.sort((a,b)=>b-a);
+}
+function renderCash(){
+  const list=document.getElementById('cashList');
+  list.innerHTML='';
+  allNotes().forEach(val=>{
+    const key=String(val);
+    const cnt=cashCounts[key]||'';
+    const isCustom=!DEFAULT_NOTES.includes(val);
+    const bg=NOTE_COLORS[val]||'var(--acc)';
+    const row=document.createElement('div');
+    row.className='cash-row';
+
+    const badge=document.createElement('div');
+    badge.className='note-badge';
+    badge.style.background=bg;
+    badge.textContent='₹'+val;
+
+    const x=document.createElement('span');
+    x.className='cash-x'; x.textContent='×';
+
+    const inp=document.createElement('input');
+    inp.type='number'; inp.min='0'; inp.inputMode='numeric';
+    inp.className='cash-inp'; inp.placeholder='0';
+    inp.value=cnt;
+    inp.oninput=()=>{
+      const c=Math.max(0,parseInt(inp.value)||0);
+      if(inp.value==='') delete cashCounts[key]; else cashCounts[key]=c;
+      sv('cashCounts',cashCounts);
+      rowTot.textContent='= ₹'+fmtIN(rnd(val*c));
+      updateCashSummary();
+    };
+
+    const rowTot=document.createElement('div');
+    rowTot.className='cash-row-tot';
+    rowTot.textContent='= ₹'+fmtIN(rnd(val*(parseInt(cnt)||0)));
+
+    row.appendChild(badge); row.appendChild(x); row.appendChild(inp); row.appendChild(rowTot);
+
+    if(isCustom){
+      const del=document.createElement('button');
+      del.className='cash-del'; del.textContent='✕';
+      del.onclick=()=>{
+        beep();
+        customNotes=customNotes.filter(n=>n!==val);
+        delete cashCounts[key];
+        sv('customNotes',customNotes); sv('cashCounts',cashCounts);
+        renderCash();
+      };
+      row.appendChild(del);
+    }
+    list.appendChild(row);
+  });
+  updateCashSummary();
+}
+function updateCashSummary(){
+  let grand=0, totalNotes=0;
+  allNotes().forEach(val=>{
+    const c=parseInt(cashCounts[String(val)])||0;
+    grand=rnd(grand+val*c);
+    totalNotes+=c;
+  });
+  document.getElementById('cashGrandTotal').textContent='₹ '+fmtIN(grand);
+  document.getElementById('cashTotalNotes').textContent=L[lang].nl+' '+totalNotes;
+  document.getElementById('cashWords').textContent=numToWords(grand,lang);
+}
+function addCustomNote(){
+  beep();
+  const inp=document.getElementById('customNoteIn');
+  const val=rnd(parseFloat(inp.value));
+  if(isNaN(val)||val<=0){showToast('योग्य रक्कम टाका!');return;}
+  if(allNotes().includes(val)){showToast('ही नोट आधीच आहे!');inp.value='';return;}
+  customNotes.push(val);
+  sv('customNotes',customNotes);
+  inp.value='';
+  renderCash();
+  showToast('✅ ₹'+val+' अ‍ॅड केली!');
+}
+function clearCash(){
+  beep();
+  cashCounts={}; sv('cashCounts',{});
+  renderCash();
+  showToast('ߗ️ सर्व साफ केले!');
+}
+function copyCashSlip(){
+  beep();
+  let lines=['ߒ Cash Denomination'], grand=0, totalNotes=0;
+  allNotes().forEach(val=>{
+    const c=parseInt(cashCounts[String(val)])||0;
+    if(c>0){
+      const t=rnd(val*c);
+      lines.push(`₹${val} × ${c} = ₹${fmtIN(t)}`);
+      grand=rnd(grand+t); totalNotes+=c;
+    }
+  });
+  if(totalNotes===0){showToast('आधी नोटा टाका!');return;}
+  lines.push('------------------');
+  lines.push(`Total Notes: ${totalNotes}`);
+  lines.push(`Grand Total: ₹${fmtIN(grand)}`);
+  lines.push(`(${numToWords(grand,lang)})`);
+  const txt=lines.join('\n');
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>showToast('✅ हिशोब Copied!')).catch(()=>fallbackCopy(txt,'✅ हिशोब Copied!'));
+  } else fallbackCopy(txt,'✅ हिशोब Copied!');
+}
+
+// ══ SETTINGS MODAL & 10 THEMES ══
+function renderThemes(){
+  const g=document.getElementById('themeGrid');
+  g.innerHTML='';
+  THEMES.forEach(t=>{
+    const b=document.createElement('button');
+    b.className='th-card'+(theme===t.id?' on':'');
+    b.onclick=()=>{beep();setTheme(t.id);renderThemes();};
+    b.innerHTML=`<span class="th-dot" style="background:${t.c1};--c2:${t.c2}"></span><span>${t.name}</span>`;
+    g.appendChild(b);
+  });
+}
+function setTheme(t){
+  theme=t; sv('theme',t);
+  document.documentElement.setAttribute('data-theme',t);
+  const found=THEMES.find(x=>x.id===t);
+  if(found) document.getElementById('metaTheme').setAttribute('content',found.c1);
+}
+function openSettings(){beep();renderThemes();switchSetTab('theme');document.getElementById('settingsOv').classList.add('show');}
+function closeSettings(){document.getElementById('settingsOv').classList.remove('show');}
+function switchSetTab(tab){
+  document.getElementById('st-theme-btn').classList.toggle('on',tab==='theme');
+  document.getElementById('st-admin-btn').classList.toggle('on',tab==='admin');
+  document.getElementById('tabTheme').style.display=tab==='theme'?'block':'none';
+  document.getElementById('tabAdmin').style.display=tab==='admin'?'block':'none';
+  if(tab==='admin'){
+    document.getElementById('aErr').classList.remove('show');
+    document.getElementById('pwdIn').value='';
+    if(aIn) showP();
+    else{document.getElementById('loginBox').style.display='block';document.getElementById('aPanel').classList.remove('show');}
+  }
+}
+
+// ══ CUSTOM GALLERY WALLPAPER ══
+function handleWallpaper(e){
+  const file=e.target.files && e.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const img=new Image();
+    img.onload=()=>{
+      const MAX=1080;
+      let w=img.width, h=img.height;
+      if(w>MAX||h>MAX){if(w>h){h=Math.round(h*(MAX/w));w=MAX;}else{w=Math.round(w*(MAX/h));h=MAX;}}
+      const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+      cv.getContext('2d').drawImage(img,0,0,w,h);
+      const dataUrl=cv.toDataURL('image/jpeg',0.78);
+      if(sv('customWp',dataUrl)){applyWallpaper(dataUrl);showToast('✅ Wallpaper Set!');}
+      else showToast('❌ Photo खूप मोठा आहे!');
+    };
+    img.src=ev.target.result;
+  };
+  reader.readAsDataURL(file);
+  e.target.value='';
+}
+function applyWallpaper(url){
+  if(url){document.body.style.backgroundImage=`url("${url}")`;document.body.classList.add('has-wp');}
+  else{document.body.style.backgroundImage='';document.body.classList.remove('has-wp');}
+}
+function removeWallpaper(){
+  beep();
+  try{localStorage.removeItem('customWp');}catch(e){}
+  applyWallpaper(null); showToast('ߗ️ Wallpaper काढला!');
+}
+function setWpDim(v){
+  sv('wpDim',v);
+  document.documentElement.style.setProperty('--wp-dim',(v/100).toFixed(2));
+  document.getElementById('wpDimVal').textContent=v+'%';
+}
+
+// ══ 3D BUTTON TOGGLE & SOUND ══
 function apply3D(){
   document.documentElement.setAttribute('data-btn3d', btn3d?'on':'off');
   const b=document.getElementById('btn3d');
   b.textContent=btn3d?'ߧ 3D':'◻️ Flat';
   b.classList.toggle('on3d', btn3d);
 }
-function toggle3D(){
-  beep(); btn3d=!btn3d; sv('btn3d',btn3d); apply3D();
-  showToast(btn3d?'ߧ 3D Buttons ON!':'◻️ Flat Buttons ON!');
-}
+function toggle3D(){beep();btn3d=!btn3d;sv('btn3d',btn3d);apply3D();showToast(btn3d?'ߧ 3D Buttons ON!':'◻️ Flat Buttons ON!');}
 
-// ══ SOUND & HAPTICS ══
 let actx=null;
 function beep(){
   if(navigator.vibrate) try{navigator.vibrate(10);}catch(e){}
@@ -491,33 +846,22 @@ function beep(){
     o.type='sine'; o.frequency.value=520;
     g.gain.setValueAtTime(0.04,actx.currentTime);
     g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+0.04);
-    o.connect(g); g.connect(actx.destination);
-    o.start(); o.stop(actx.currentTime+0.04);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+0.04);
   }catch(e){}
 }
-function toggleSound(){
-  soundOn=!soundOn; sv('soundOn',soundOn);
-  document.getElementById('sndBtn').textContent=soundOn?'ߔ':'ߔ';
-}
-function showToast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg; t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),1400);
-}
+function toggleSound(){soundOn=!soundOn;sv('soundOn',soundOn);document.getElementById('sndBtn').textContent=soundOn?'ߔ':'ߔ';}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1400);}
 function copyResult(){
   const val=mode==='sci'?(sciStr||'0'):(didCalc?String(runTotal):(fullExpr||'0'));
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(val).then(()=>showToast('Copied: '+val)).catch(()=>fallbackCopy(val));
-  } else {
-    fallbackCopy(val);
-  }
+    navigator.clipboard.writeText(val).then(()=>showToast('Copied: '+val)).catch(()=>fallbackCopy(val,'Copied: '+val));
+  } else fallbackCopy(val,'Copied: '+val);
 }
-function fallbackCopy(val){
+function fallbackCopy(val,msg){
   try{
-    const ta=document.createElement('textarea');
-    ta.value=val; ta.style.position='fixed'; ta.style.opacity='0';
-    document.body.appendChild(ta); ta.select(); document.execCommand('copy');
-    document.body.removeChild(ta); showToast('Copied: '+val);
+    const ta=document.createElement('textarea'); ta.value=val; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    showToast(msg||'Copied!');
   }catch(e){}
 }
 
@@ -525,37 +869,22 @@ function fallbackCopy(val){
 function draw(done=false){
   if(mode!=='calc') return;
   const exEl=document.getElementById('exprText'), sbEl=document.getElementById('subNum');
-  if(done){
-    exEl.textContent=toL(fmtOp(fullExpr));
-    sbEl.textContent=toL(String(runTotal));
-    sbEl.classList.add('ans');
-  } else {
+  if(done){exEl.textContent=toL(fmtOp(fullExpr));sbEl.textContent=toL(String(runTotal));sbEl.classList.add('ans');}
+  else{
     exEl.textContent=fullExpr?toL(fmtOp(fullExpr)):'0';
-    if(lastOp&&lastNum===''){
-      sbEl.textContent=toL(String(runTotal)); sbEl.classList.remove('ans');
-    } else if(lastOp){
-      const p=compute(runTotal,lastOp,parseFloat(lastNum)||0);
-      sbEl.textContent=isFinite(p)?toL(String(rnd(p))):''; sbEl.classList.remove('ans');
-    } else {
-      sbEl.textContent=''; sbEl.classList.remove('ans');
-    }
+    if(lastOp&&lastNum===''){sbEl.textContent=toL(String(runTotal));sbEl.classList.remove('ans');}
+    else if(lastOp){const p=compute(runTotal,lastOp,parseFloat(lastNum)||0);sbEl.textContent=isFinite(p)?toL(String(rnd(p))):'';sbEl.classList.remove('ans');}
+    else{sbEl.textContent='';sbEl.classList.remove('ans');}
   }
 }
-function inputNum(n){
-  beep();
-  if(didCalc||fullExpr==='Error'){fullExpr='';lastOp=null;lastNum='';runTotal=0;didCalc=false;}
-  lastNum+=n; fullExpr+=n; draw();
-}
+function inputNum(n){beep();if(didCalc||fullExpr==='Error'){fullExpr='';lastOp=null;lastNum='';runTotal=0;didCalc=false;}lastNum+=n;fullExpr+=n;draw();}
 function inputOp(op){
   beep();
   if(fullExpr===''||fullExpr==='Error'||fullExpr==='-') return;
   if(didCalc){fullExpr=String(runTotal);didCalc=false;}
   if(lastNum===''&&lastOp!==null){fullExpr=fullExpr.slice(0,-1)+op;lastOp=op;draw();return;}
-  if(lastOp!==null&&lastNum!==''){
-    const r=compute(runTotal,lastOp,parseFloat(lastNum));
-    if(!isFinite(r)){fullExpr='Error';lastOp=null;lastNum='';draw();return;}
-    runTotal=rnd(r);
-  } else if(lastOp===null){runTotal=parseFloat(lastNum)||0;}
+  if(lastOp!==null&&lastNum!==''){const r=compute(runTotal,lastOp,parseFloat(lastNum));if(!isFinite(r)){fullExpr='Error';lastOp=null;lastNum='';draw();return;}runTotal=rnd(r);}
+  else if(lastOp===null){runTotal=parseFloat(lastNum)||0;}
   fullExpr+=op; lastOp=op; lastNum=''; draw();
 }
 function calculate(){
@@ -563,10 +892,8 @@ function calculate(){
   if(fullExpr===''||fullExpr==='Error'||lastOp===null||lastNum==='') return;
   const r=compute(runTotal,lastOp,parseFloat(lastNum));
   if(!isFinite(r)){fullExpr='Error';lastOp=null;lastNum='';draw();return;}
-  const res=rnd(r);
-  addHistory(fullExpr,String(res));
-  fullExpr=fullExpr+'='+res; runTotal=res; lastOp=null; lastNum=String(res); didCalc=true;
-  draw(true);
+  const res=rnd(r); addHistory(fullExpr,String(res));
+  fullExpr=fullExpr+'='+res; runTotal=res; lastOp=null; lastNum=String(res); didCalc=true; draw(true);
 }
 function clearAll(){beep();fullExpr='';lastOp=null;lastNum='';runTotal=0;didCalc=false;draw();}
 function backspace(){
@@ -574,65 +901,31 @@ function backspace(){
   if(didCalc||fullExpr==='Error'){clearAll();return;}
   if(!fullExpr.length) return;
   const lc=fullExpr.slice(-1); fullExpr=fullExpr.slice(0,-1);
-  if('+-*/'.includes(lc)){
-    lastOp=null; let i=fullExpr.length-1, num='';
-    while(i>=0&&!'+-*/'.includes(fullExpr[i])){num=fullExpr[i]+num;i--;}
-    lastNum=num; if(i>=0)lastOp=fullExpr[i]; recalc();
-  } else lastNum=lastNum.slice(0,-1);
+  if('+-*/'.includes(lc)){lastOp=null;let i=fullExpr.length-1,num='';while(i>=0&&!'+-*/'.includes(fullExpr[i])){num=fullExpr[i]+num;i--;}lastNum=num;if(i>=0)lastOp=fullExpr[i];recalc();}
+  else lastNum=lastNum.slice(0,-1);
   draw();
 }
-function recalc(){
-  const p=fullExpr.split(/([+\-*/])/); let t=parseFloat(p[0])||0;
-  for(let i=1;i<p.length-1;i+=2) t=compute(t,p[i],parseFloat(p[i+1])||0);
-  runTotal=rnd(t);
-}
-function inputDot(){
-  beep();
-  if(didCalc||fullExpr==='Error'){clearAll();}
-  if(!lastNum.includes('.')){
-    if(lastNum===''){lastNum='0';fullExpr+='0';}
-    lastNum+='.'; fullExpr+='.';
-  }
-  draw();
-}
+function recalc(){const p=fullExpr.split(/([+\-*/])/);let t=parseFloat(p[0])||0;for(let i=1;i<p.length-1;i+=2)t=compute(t,p[i],parseFloat(p[i+1])||0);runTotal=rnd(t);}
+function inputDot(){beep();if(didCalc||fullExpr==='Error'){clearAll();}if(!lastNum.includes('.')){if(lastNum===''){lastNum='0';fullExpr+='0';}lastNum+='.';fullExpr+='.';}draw();}
 function percent(){
   beep();
   if(fullExpr==='Error') return;
-  if(didCalc){
-    const p=rnd(runTotal/100);
-    fullExpr=String(p); runTotal=p; lastNum=String(p); lastOp=null; didCalc=false;
-    draw(); return;
-  }
-  if(lastNum!==''){
-    const p=String(rnd(parseFloat(lastNum)/100));
-    fullExpr=fullExpr.slice(0,-lastNum.length)+p; lastNum=p; draw();
-  }
+  if(didCalc){const p=rnd(runTotal/100);fullExpr=String(p);runTotal=p;lastNum=String(p);lastOp=null;didCalc=false;draw();return;}
+  if(lastNum!==''){const p=String(rnd(parseFloat(lastNum)/100));fullExpr=fullExpr.slice(0,-lastNum.length)+p;lastNum=p;draw();}
 }
 
-// ══ SCIENTIFIC (ALL EDGE CASES FIXED) ══
+// ══ SCIENTIFIC ══
 function drawSci(){
   if(mode!=='sci') return;
   document.getElementById('exprText').textContent=sciStr?toL(fmtOp(sciStr)):'0';
-  const sb=document.getElementById('subNum');
-  sb.textContent=sciSub?toL(fmtOp(sciSub)):'';
-  sb.classList.toggle('ans',Boolean(sciSub));
+  const sb=document.getElementById('subNum'); sb.textContent=sciSub?toL(fmtOp(sciSub)):''; sb.classList.toggle('ans',Boolean(sciSub));
 }
 function sciAdd(ch){
   beep();
   if(sciStr==='Error') sciStr='';
-  if('+-*/'.includes(ch)){
-    sciDone=false;
-    if(!sciStr) sciStr='0';
-    if('+-*/'.includes(sciStr.slice(-1))) sciStr=sciStr.slice(0,-1);
-    sciStr+=ch; sciSub=''; drawSci(); return;
-  }
+  if('+-*/'.includes(ch)){sciDone=false;if(!sciStr)sciStr='0';if('+-*/'.includes(sciStr.slice(-1)))sciStr=sciStr.slice(0,-1);sciStr+=ch;sciSub='';drawSci();return;}
   if(sciDone){sciStr='';sciSub='';sciDone=false;}
-  if(ch==='.'){
-    const parts=sciStr.split(/[+\-*/]/);
-    const cur=parts[parts.length-1];
-    if(cur.includes('.')) return;
-    if(cur==='') sciStr+='0';
-  }
+  if(ch==='.'){const parts=sciStr.split(/[+\-*/]/),cur=parts[parts.length-1];if(cur.includes('.'))return;if(cur==='')sciStr+='0';}
   sciStr+=ch; sciSub=''; drawSci();
 }
 function sciConst(c){
@@ -644,29 +937,21 @@ function sciConst(c){
 }
 function sciClear(){beep();sciStr='';sciSub='';sciDone=false;drawSci();}
 function sciBack(){beep();if(sciDone||sciStr==='Error'){sciClear();return;}sciStr=sciStr.slice(0,-1);drawSci();}
-function sciSafeEval(s){
-  if(!s) return 0;
-  if(!/^[0-9+\-*/.() ]+$/.test(s)) return NaN;
-  return Function('"use strict";return ('+s+')')();
-}
+function sciSafeEval(s){if(!s)return 0;if(!/^[0-9+\-*/.() ]+$/.test(s))return NaN;return Function('"use strict";return ('+s+')')();}
 function sciCalc(){
   beep();
   if(!sciStr||sciStr==='Error') return;
   try{
     const val=sciSafeEval(sciStr);
     if(!isFinite(val)||isNaN(val)){sciStr='Error';sciSub='';sciDone=true;drawSci();return;}
-    const r=rnd(val);
-    addHistory(sciStr,String(r));
-    sciSub=sciStr+' ='; sciStr=String(r); sciDone=true; drawSci();
+    const r=rnd(val); addHistory(sciStr,String(r)); sciSub=sciStr+' ='; sciStr=String(r); sciDone=true; drawSci();
   }catch(e){sciStr='Error';sciSub='';sciDone=true;drawSci();}
 }
 function sciFn(fn){
   beep();
-  let n;
-  try{n=sciSafeEval(sciStr||'0');}catch(e){n=NaN;}
+  let n; try{n=sciSafeEval(sciStr||'0');}catch(e){n=NaN;}
   if(!isFinite(n)||isNaN(n)){sciStr='Error';sciSub='';sciDone=true;drawSci();return;}
-  let res, label='';
-  const toR=d=>d*Math.PI/180;
+  let res, label='', toR=d=>d*Math.PI/180;
   if(fn==='sin'){res=Math.sin(toR(n));label='sin('+n+'°)';}
   else if(fn==='cos'){res=Math.cos(toR(n));label='cos('+n+'°)';}
   else if(fn==='tan'){res=Math.abs(n%180)===90?Infinity:Math.tan(toR(n));label='tan('+n+'°)';}
@@ -677,35 +962,10 @@ function sciFn(fn){
   else if(fn==='cb'){res=n*n*n;label='('+n+')³';}
   else if(fn==='inv'){res=n===0?Infinity:1/n;label='1/('+n+')';}
   else if(fn==='abs'){res=Math.abs(n);label='|'+n+'|';}
-  else if(fn==='fact'){
-    if(n<0||n>170||!Number.isInteger(n)){res=NaN;}
-    else{res=1;for(let i=2;i<=n;i++)res*=i;}
-    label=n+'!';
-  }
+  else if(fn==='fact'){if(n<0||n>170||!Number.isInteger(n))res=NaN;else{res=1;for(let i=2;i<=n;i++)res*=i;}label=n+'!';}
   if(!isFinite(res)||isNaN(res)){sciStr='Error';sciSub='';sciDone=true;drawSci();return;}
-  res=rnd(res);
-  addHistory(label,String(res));
-  sciSub=label+' ='; sciStr=String(res); sciDone=true; drawSci();
+  res=rnd(res); addHistory(label,String(res)); sciSub=label+' ='; sciStr=String(res); sciDone=true; drawSci();
 }
-
-// ══ CURRENCY ══
-const RATES={USD:1,INR:85.5,EUR:0.92,GBP:0.79,JPY:154.2,AED:3.67,SAR:3.75,AUD:1.54,CAD:1.38};
-function convertCurrency(){
-  const amt=parseFloat(document.getElementById('curAmt').value);
-  const from=document.getElementById('curFrom').value, to=document.getElementById('curTo').value;
-  const resEl=document.getElementById('curResult2'), rateEl=document.getElementById('curRate');
-  if(isNaN(amt)||amt<0){resEl.value='';rateEl.textContent='योग्य रक्कम टाका';return;}
-  const out=(amt/RATES[from])*RATES[to];
-  const fmt=n=>n>=1?n.toFixed(2):n.toFixed(4);
-  resEl.value=fmt(out);
-  rateEl.textContent=`1 ${from} = ${fmt(RATES[to]/RATES[from])} ${to}`;
-}
-function swapCurrency(){
-  beep();
-  const f=document.getElementById('curFrom'), t=document.getElementById('curTo');
-  const tmp=f.value; f.value=t.value; t.value=tmp; convertCurrency();
-}
-function setCurAmt(v){beep();document.getElementById('curAmt').value=v;convertCurrency();}
 
 // ══ UNIT CONVERTER ══
 const UNITS={
@@ -715,8 +975,7 @@ const UNITS={
   temp:{'°C':'C','°F':'F',K:'K'}
 };
 function loadUnitOpts(){
-  const cat=document.getElementById('unitCat').value;
-  const keys=Object.keys(UNITS[cat]);
+  const cat=document.getElementById('unitCat').value, keys=Object.keys(UNITS[cat]);
   const uf=document.getElementById('unitFrom'), ut=document.getElementById('unitTo');
   uf.innerHTML=keys.map(k=>`<option value="${k}">${k}</option>`).join('');
   ut.innerHTML=keys.map(k=>`<option value="${k}">${k}</option>`).join('');
@@ -724,41 +983,31 @@ function loadUnitOpts(){
   convertUnit();
 }
 function convertUnit(){
-  const cat=document.getElementById('unitCat').value;
-  const amt=parseFloat(document.getElementById('unitAmt').value);
+  const cat=document.getElementById('unitCat').value, amt=parseFloat(document.getElementById('unitAmt').value);
   const from=document.getElementById('unitFrom').value, to=document.getElementById('unitTo').value;
   const outEl=document.getElementById('unitRes'), info=document.getElementById('unitInfo');
   if(isNaN(amt)){outEl.value='';info.textContent='';return;}
   let res;
-  if(cat==='temp'){
-    let c=from==='°C'?amt:from==='°F'?(amt-32)*5/9:amt-273.15;
-    res=to==='°C'?c:to==='°F'?c*9/5+32:c+273.15;
-  } else {
-    res=(amt*UNITS[cat][from])/UNITS[cat][to];
-  }
-  outEl.value=rnd(res);
-  info.textContent=`${amt} ${from} = ${rnd(res)} ${to}`;
+  if(cat==='temp'){let c=from==='°C'?amt:from==='°F'?(amt-32)*5/9:amt-273.15;res=to==='°C'?c:to==='°F'?c*9/5+32:c+273.15;}
+  else res=(amt*UNITS[cat][from])/UNITS[cat][to];
+  outEl.value=rnd(res); info.textContent=`${amt} ${from} = ${rnd(res)} ${to}`;
 }
-function swapUnit(){
-  beep();
-  const f=document.getElementById('unitFrom'), t=document.getElementById('unitTo');
-  const tmp=f.value; f.value=t.value; t.value=tmp; convertUnit();
-}
+function swapUnit(){beep();const f=document.getElementById('unitFrom'),t=document.getElementById('unitTo');const tmp=f.value;f.value=t.value;t.value=tmp;convertUnit();}
 
-// ══ MODE / LANG / THEME ══
+// ══ MODE & LANG ══
 function setMode(m){
   beep(); mode=m;
   document.querySelectorAll('.mb').forEach(b=>b.classList.remove('on'));
   document.getElementById('mb-'+m).classList.add('on');
   document.getElementById('calcGrid').style.display=m==='calc'?'grid':'none';
   document.getElementById('sciPanel').classList.toggle('show',m==='sci');
-  document.getElementById('curPanel').classList.toggle('show',m==='cur');
+  document.getElementById('cashPanel').classList.toggle('show',m==='cash');
   document.getElementById('unitPanel').classList.toggle('show',m==='unit');
   document.getElementById('displayBox').style.display=(m==='calc'||m==='sci')?'flex':'none';
   document.getElementById('histWrap').style.display=(m==='calc'||m==='sci')?'block':'none';
   if(m==='calc') draw(didCalc);
   if(m==='sci') drawSci();
-  if(m==='cur') convertCurrency();
+  if(m==='cash') renderCash();
   if(m==='unit') convertUnit();
 }
 function setLang(l){
@@ -771,32 +1020,23 @@ function setLang(l){
   document.getElementById('lC').textContent=lb.c;
   document.getElementById('mCalc').textContent=lb.mc;
   document.getElementById('mSci').textContent=lb.ms;
-  document.getElementById('mCur').textContent=lb.mcu;
+  document.getElementById('mCash').textContent=lb.mca;
   document.getElementById('mUnit').textContent=lb.mu;
-  document.getElementById('curTitle').textContent=lb.ct;
   document.getElementById('unitTitle').textContent=lb.ut;
-  document.getElementById('curSwapBtn').textContent=lb.sw;
   document.getElementById('unitSwapBtn').textContent=lb.sw;
+  document.getElementById('cashCopyBtn').textContent=lb.cc;
+  document.getElementById('cashClrBtn').textContent=lb.cl;
+  document.getElementById('customNoteIn').placeholder=lb.cn;
+  document.getElementById('addNoteBtn').textContent=lb.an;
   document.getElementById('histTitle').textContent=lb.ht;
   document.getElementById('histClr').textContent=lb.hc;
   document.getElementById('copyHint').textContent=lb.cp;
   for(let i=0;i<=9;i++) document.getElementById('l'+i).textContent=D[l][i];
-  draw(didCalc); drawSci(); renderHist();
-}
-function setTheme(t){
-  theme=t; sv('theme',t);
-  document.documentElement.setAttribute('data-theme',t);
-  document.getElementById('metaTheme').setAttribute('content',THEME_BG[t]);
-  document.querySelectorAll('.th').forEach(b=>b.classList.remove('on'));
-  document.getElementById('th-'+t).classList.add('on');
+  draw(didCalc); drawSci(); updateCashSummary(); renderHist();
 }
 
 // ══ HISTORY ══
-function addHistory(expr,result){
-  histList.unshift({expr,result});
-  if(histList.length>15) histList.pop();
-  sv('histList',histList); renderHist();
-}
+function addHistory(expr,result){histList.unshift({expr,result});if(histList.length>15)histList.pop();sv('histList',histList);renderHist();}
 function toggleHist(){
   histOpen=!histOpen;
   document.getElementById('histBody').classList.toggle('open',histOpen);
@@ -804,9 +1044,8 @@ function toggleHist(){
   document.getElementById('histTog').textContent=histOpen?'▲':'▼';
 }
 function renderHist(){
-  const body=document.getElementById('histBody');
-  body.innerHTML='';
-  if(!histList.length){body.innerHTML=`<div class="hist-empty">${L[lang].he}</div>`; return;}
+  const body=document.getElementById('histBody'); body.innerHTML='';
+  if(!histList.length){body.innerHTML=`<div class="hist-empty">${L[lang].he}</div>`;return;}
   histList.forEach((h,idx)=>{
     const div=document.createElement('div'); div.className='hist-item';
     div.onclick=()=>{
@@ -822,11 +1061,9 @@ function clearHistory(){histList=[];sv('histList',[]);renderHist();}
 
 // ══ ADMIN ══
 let aIn=false;
-function openAdmin(){document.getElementById('adminOv').classList.add('show');document.getElementById('aErr').classList.remove('show');document.getElementById('pwdIn').value='';if(aIn)showP();else{document.getElementById('loginBox').style.display='block';document.getElementById('aPanel').classList.remove('show');}}
-function closeAdmin(){document.getElementById('adminOv').classList.remove('show');}
 function adminLogin(){if(document.getElementById('pwdIn').value===ld('adminPwd',DPWD)){aIn=true;showP();}else document.getElementById('aErr').classList.add('show');}
 function showP(){document.getElementById('loginBox').style.display='none';document.getElementById('aPanel').classList.add('show');document.getElementById('newVer').value=ld('appVer',VER);document.getElementById('aSucc').classList.remove('show');}
-function adminLogout(){aIn=false;closeAdmin();}
+function adminLogout(){aIn=false;switchSetTab('admin');}
 function pushUpdate(){
   const v=document.getElementById('newVer').value.trim(), m=document.getElementById('updMsg').value.trim(), p=document.getElementById('newPwd').value.trim();
   if(v)sv('appVer',v); if(m)sv('updMsg',m); if(p)sv('adminPwd',p);
@@ -835,7 +1072,7 @@ function pushUpdate(){
   document.getElementById('aSucc').classList.add('show');
 }
 function applyUpdate(){document.getElementById('uBanner').classList.remove('show');location.reload();}
-function clearAllData(){if(confirm('सर्व data delete होईल?')){localStorage.clear();histList=[];renderHist();closeAdmin();location.reload();}}
+function clearAllData(){if(confirm('सर्व data व wallpaper delete होईल?')){localStorage.clear();histList=[];customNotes=[];cashCounts={};renderHist();closeSettings();location.reload();}}
 
 if('serviceWorker'in navigator&&location.protocol.startsWith('http')&&location.hostname!=='localhost'){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -859,13 +1096,18 @@ document.addEventListener('keydown',e=>{
   }
 });
 
+// ══ INIT ══
 (function(){
   theme=ld('theme','light'); lang=ld('lang','mr'); histList=ld('histList',[]);
+  customNotes=ld('customNotes',[]); cashCounts=ld('cashCounts',{});
   soundOn=ld('soundOn',true); btn3d=ld('btn3d',true);
+  const wp=ld('customWp',null), wpDim=ld('wpDim',35);
+  document.getElementById('wpDimSlider').value=wpDim; setWpDim(wpDim);
+  if(wp) applyWallpaper(wp);
   apply3D();
   document.getElementById('sndBtn').textContent=soundOn?'ߔ':'ߔ';
   document.getElementById('vBadge').textContent='v'+ld('appVer',VER);
-  setTheme(theme); setLang(lang); loadUnitOpts(); convertCurrency(); renderHist();
+  setTheme(theme); loadUnitOpts(); setLang(lang); renderCash(); renderHist();
 })();
 </script>
 </body>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="55%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="bodyTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="bodySide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#091124"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="keyW" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="keyO" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="keyG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#091538" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- 3D Background -->
+  <rect width="1024" height="1024" rx="220" fill="url(#bg)"/>
+  <circle cx="280" cy="220" r="340" fill="#ffffff" opacity="0.1"/>
+
+  <!-- 3D Calculator Extruded Base -->
+  <g filter="url(#drop)">
+    <rect x="212" y="168" width="600" height="726" rx="96" fill="url(#bodySide)"/>
+    <rect x="212" y="132" width="600" height="726" rx="96" fill="url(#bodyTop)" stroke="#ffffff" stroke-width="8"/>
+  </g>
+
+  <!-- 3D Recessed Screen -->
+  <rect x="264" y="182" width="496" height="168" rx="38" fill="#60a5fa" opacity="0.5"/>
+  <rect x="264" y="192" width="496" height="158" rx="36" fill="url(#scr)"/>
+  <!-- Screen Glossy Reflection -->
+  <path d="M280 192 H600 L440 350 H280 A36 36 0 0 1 264 314 V228 A36 36 0 0 1 280 192 Z" fill="#ffffff" opacity="0.07"/>
+  <!-- Glowing Result Bars on Screen -->
+  <rect x="315" y="242" width="130" height="18" rx="9" fill="#38bdf8" opacity="0.55"/>
+  <rect x="525" y="232" width="195" height="30" rx="15" fill="#34d399"/>
+  <rect x="610" y="282" width="110" height="22" rx="11" fill="#e2e8f0"/>
+
+  <!-- 3D Buttons Row 1 -->
+  <!-- Key 1 -->
+  <rect x="264" y="406" width="106" height="96" rx="28" fill="#64748b"/>
+  <rect x="264" y="390" width="106" height="96" rx="28" fill="url(#keyW)"/>
+  <circle cx="317" cy="438" r="14" fill="#3b82f6"/>
+  <!-- Key 2 -->
+  <rect x="394" y="406" width="106" height="96" rx="28" fill="#64748b"/>
+  <rect x="394" y="390" width="106" height="96" rx="28" fill="url(#keyW)"/>
+  <circle cx="447" cy="438" r="14" fill="#3b82f6"/>
+  <!-- Key 3 -->
+  <rect x="524" y="406" width="106" height="96" rx="28" fill="#64748b"/>
+  <rect x="524" y="390" width="106" height="96" rx="28" fill="url(#keyW)"/>
+  <circle cx="577" cy="438" r="14" fill="#3b82f6"/>
+  <!-- Key ÷ (Orange 3D) -->
+  <rect x="654" y="406" width="106" height="96" rx="28" fill="#9a3412"/>
+  <rect x="654" y="390" width="106" height="96" rx="28" fill="url(#keyO)"/>
+  <rect x="684" y="432" width="46" height="12" rx="6" fill="#ffffff"/>
+  <circle cx="707" cy="416" r="7" fill="#ffffff"/>
+  <circle cx="707" cy="460" r="7" fill="#ffffff"/>
+
+  <!-- 3D Buttons Row 2 -->
+  <rect x="264" y="534" width="106" height="96" rx="28" fill="#64748b"/>
+  <rect x="264" y="518" width="106" height="96" rx="28" fill="url(#keyW)"/>
+  <circle cx="317" cy="566" r="14" fill="#3b82f6"/>
+
+  <rect x="394" y="534" width="106" height="96" rx="28" fill="#64748b"/>
+  <rect x="394" y="518" width="106" height="96" rx="28" fill="url(#keyW)"/>
+  <circle cx="447" cy="566" r="14" fill="#3b82f6"/>
+
+  <rect x="524" y="534" width="106" height="96" rx="28" fill="#64748b"/>
+  <rect x="524" y="518" width="106" height="96" rx="28" fill="url(#keyW)"/>
+  <circle cx="577" cy="566" r="14" fill="#3b82f6"/>
+
+  <!-- Key + (Orange 3D) -->
+  <rect x="654" y="534" width="106" height="96" rx="28" fill="#9a3412"/>
+  <rect x="654" y="518" width="106" height="96" rx="28" fill="url(#keyO)"/>
+  <rect x="684" y="560" width="46" height="12" rx="6" fill="#ffffff"/>
+  <rect x="701" y="543" width="12" height="46" rx="6" fill="#ffffff"/>
+
+  <!-- 3D Buttons Row 3 -->
+  <rect x="264" y="662" width="236" height="96" rx="28" fill="#64748b"/>
+  <rect x="264" y="646" width="236" height="96" rx="28" fill="url(#keyW)"/>
+  <rect x="322" y="686" width="120" height="16" rx="8" fill="#3b82f6"/>
+
+  <!-- Key = (Tall Emerald 3D) -->
+  <rect x="524" y="662" width="236" height="96" rx="28" fill="#065f46"/>
+  <rect x="524" y="646" width="236" height="96" rx="28" fill="url(#keyG)"/>
+  <rect x="606" y="676" width="72" height="13" rx="6" fill="#ffffff"/>
+  <rect x="606" y="700" width="72" height="13" rx="6" fill="#ffffff"/>
+</svg>
